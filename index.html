@@ -189,6 +189,33 @@ textarea.inp{min-height:200px;resize:vertical;font-weight:700;line-height:1.5}
 .sc div{background:var(--bg);border-radius:13px 13px 14px 14px;padding:10px 8px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:22px;font-weight:900;color:var(--c)}
 .sc svg{width:24px;height:24px}
 /* diálogos */
+/* teoría */
+.thk{display:flex;align-items:center;gap:10px;color:var(--blue)}
+.thk svg{width:30px;height:30px;flex:none}
+.tcard{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px 18px 16px;margin:0 0 16px;box-shadow:0 4px 0 var(--line)}
+.tcard h3{font-size:22px;margin:0 0 10px}
+.tcard p{margin:0 0 12px;font-size:17px}
+.tcard b{color:var(--strong)}
+.tbw{overflow-x:auto;margin:4px 0 14px;border:2px solid var(--line);border-radius:14px}
+.ttb{width:100%;border-collapse:collapse;font-size:15px}
+.ttb th{background:var(--blue);color:#fff;text-align:left;padding:8px 12px;font-weight:900;white-space:nowrap}
+.ttb td{padding:8px 12px;border-top:2px solid var(--line);color:var(--strong)}
+.ttb tr:nth-child(odd) td{background:var(--bg)}
+.ttb td:first-child{white-space:nowrap;font-weight:900}
+@media(max-width:620px){.ttb{font-size:14px}.ttb th,.ttb td{padding:7px 8px}.tcard{padding:16px 14px 14px}.exr b{font-size:16px}}
+.tex{display:grid;gap:8px;margin:0 0 12px}
+.exr{display:flex;gap:12px;align-items:center;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:8px 12px 8px 8px;text-align:left}
+.exr b{display:block;font-size:17px;line-height:1.3}
+.exr span{display:block;color:var(--soft);font-size:15px;line-height:1.3}
+.spk.xs{width:44px;height:44px;border-radius:12px;box-shadow:0 3px 0 var(--s);flex:none}.spk.xs svg{width:22px;height:22px}
+.ojo{display:flex;gap:10px;align-items:flex-start;background:light-dark(#fff6d6,#2e2610);border:2px solid var(--gold);border-radius:14px;padding:10px 12px;font-size:15px;color:var(--strong);text-align:left}
+.ojo i{font-style:normal;background:var(--gold);color:#3a2c00;border-radius:8px;padding:1px 8px;font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;flex:none;margin-top:2px}
+.tdots{display:flex;gap:8px;justify-content:center;margin:4px 0 0}
+.tdots i{width:10px;height:10px;border-radius:6px;background:var(--lock);transition:width .2s}.tdots i.on{background:var(--blue);width:26px}
+.skip{border:0;background:none;color:var(--soft);font-weight:900;text-transform:uppercase;letter-spacing:.6px;font-size:14px;padding:12px 6px}
+.lt .x.bk{color:var(--blue)}
+#thd>div{max-width:640px;text-align:left}
+#thd h2{text-align:center}
 .dlg{position:fixed;inset:0;background:rgba(12,16,26,.6);display:none;place-items:center;padding:16px;z-index:20}
 .dlg.on{display:grid}
 .dlg>div{background:var(--bg);border-radius:22px;padding:22px;max-width:460px;width:100%;max-height:90vh;overflow:auto;text-align:center}
@@ -221,6 +248,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 @media (max-width:620px){.side{grid-template-columns:minmax(0,1fr)}.side .card.wkc{display:none}.brand b{display:none}.pm{display:none}.node .lbl{display:none}.lf .in{grid-template-columns:auto minmax(0,1fr)}.lf .go{grid-column:1/-1;width:100%}.fi{height:48px}.lf.good .fi,.lf.bad .fi{width:48px}.fi span{width:48px;height:48px}.fi svg{width:28px;height:28px}.say svg{width:72px;height:78px}.uh{grid-template-columns:minmax(0,1fr)}.uh .acts{flex-direction:row;flex-wrap:wrap}}
 /* animaciones */
 @media (prefers-reduced-motion:no-preference){
+.tcard.in{animation:tin .35s ease}@keyframes tin{from{opacity:0;transform:translateY(14px)}}
 .bub{animation:bob 1.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateX(-50%) translateY(-6px)}}
 .steam{animation:steam 2.4s ease-in-out infinite}
@@ -283,7 +311,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 
 <section id="ls" aria-live="polite">
   <div class="lt"><button class="x" id="close" type="button" aria-label="Salir de la lección"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
-    <div class="pb"><i id="lprog" style="width:0"></i></div><span class="combo" id="combo"></span></div>
+    <div class="pb"><i id="lprog" style="width:0"></i></div><span class="combo" id="combo"></span><button class="x bk" id="thb" type="button" aria-label="Ver la teoría" title="Ver la teoría" hidden><svg viewBox="0 0 24 24"><path d="M5 3.5h11a3 3 0 0 1 3 3v14H8a3 3 0 0 1-3-3z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M5 17.5a3 3 0 0 1 3-3h11" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button></div>
   <div class="lb" id="lb"><div id="lc"></div></div>
   <div class="lf" id="lf"><div class="in"><div class="fi" id="fi"></div><div id="lmsg"></div><button class="btn go" id="go" type="button" disabled>Comprobar</button></div></div>
 </section>
@@ -300,6 +328,12 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   <h2>¡Esperá, no te vayas!</h2>
   <p class="note">Si salís ahora, vas a perder el progreso de esta lección.</p>
   <div class="acts"><button class="btn" id="qstay" type="button">Seguir aprendiendo</button><button class="btn ghost" id="qgo" type="button" style="color:var(--red)">Salir</button></div>
+</div></div>
+<div class="dlg" id="thd"><div>
+  <div id="thm"></div>
+  <h2 id="tht">Teoría</h2>
+  <div id="thl"></div>
+  <div class="acts"><button class="btn" id="thx" type="button">Volver a la lección</button></div>
 </div></div>
 <div class="dlg" id="guide"><div>
   <div id="gm"></div>
@@ -706,6 +740,143 @@ const U=[
 ];
 
 
+/* ======================= TEORÍA (antes de cada lección) =======================
+   Cada tarjeta: h = título, p = explicación (**negrita**), tb = tabla (1ª fila = encabezado),
+   ex = ejemplos [inglés, español], ojo = error común. */
+const WRB={
+Email:[
+ {h:'Cómo es el Email (Writing Part 1)',p:'Leés un email con **4 notas** al margen y respondés en **unas 100 palabras**. Es obligatorio: hay que contestar **las 4 notas**, una por párrafo o dos por párrafo.',tb:[['Parte','Qué escribir'],['Saludo','Hi Sam, / Dear Mrs Brown,'],['Apertura','Thanks for your email. It was great to hear from you.'],['Cuerpo','Una idea por cada nota, con detalles'],['Cierre','Write back soon! / See you soon,'],['Firma','Tu nombre']]},
+ {h:'Frases que suman puntos',ex:[["I'm writing to tell you about…",'Te escribo para contarte sobre…'],['That sounds like a great idea!','¡Suena como una gran idea!'],["I'd prefer to… because…",'Preferiría… porque…'],['What about…? / Why don\'t we…?','¿Qué tal si…? / ¿Por qué no…?'],["I can't wait to see you!",'¡No veo la hora de verte!']],ojo:'Si olvidás una de las 4 notas, perdés mucho en "Content". Tachalas a medida que las respondés.'}],
+Story:[
+ {h:'Cómo es la Story (Writing Part 2)',p:'Te dan **la primera oración** y escribís una historia de **unas 100 palabras**. Tiene que seguir de forma lógica esa oración y tener un final claro.',tb:[['Parte','Qué escribir'],['Inicio','Copiá la oración dada y presentá el lugar o las personas'],['Problema','Algo inesperado pasa'],['Desenlace','Cómo se resolvió'],['Final','Cómo se sintieron / qué aprendieron']]},
+ {h:'Herramientas para contar',p:'Usá **past simple** para los hechos, **past continuous** para la escena y conectores de tiempo.',ex:[['At first, … Then, … Suddenly, …','Al principio… Después… De repente…'],['While we were walking, it started to rain.','Mientras caminábamos, empezó a llover.'],['In the end, everything was fine.','Al final, todo salió bien.'],['I felt nervous / relieved / amazed.','Me sentí nervioso/a, aliviado/a, asombrado/a.']],ojo:'No cambies de tiempo verbal sin motivo: si empezás en pasado, seguí en pasado.'}],
+Article:[
+ {h:'Cómo es el Article (Writing Part 2)',p:'Respondés las **preguntas del anuncio** de una revista o web, en **unas 100 palabras**. Es más personal: el lector quiere tu opinión y tus ejemplos.',tb:[['Parte','Qué escribir'],['Título','Corto y llamativo'],['Introducción','Una pregunta al lector: Have you ever…?'],['Cuerpo','Responder cada pregunta del anuncio con ejemplos'],['Cierre','Tu opinión final o una recomendación']]},
+ {h:'Frases para opinar y enganchar',ex:[['Have you ever wondered…?','¿Alguna vez te preguntaste…?'],['In my opinion, … / Personally, I think…','En mi opinión… / Personalmente, creo que…'],['For example, … / Another reason is…','Por ejemplo… / Otra razón es…'],['To sum up, I would definitely recommend…','En resumen, sin duda recomendaría…']],ojo:'No escribas un email: el artículo no lleva "Dear…" ni firma.'}]
+};
+const SPB={
+1:[{h:'Speaking Part 1: la entrevista',p:'El examinador te hace preguntas personales: nombre, de dónde sos, estudios, rutina, gustos. Dura unos **2 minutos**. La clave: responder con **2 o 3 oraciones**, nunca con una sola palabra.',ex:[["I'm from Rosario, a big city in Argentina.",'Soy de Rosario, una ciudad grande de Argentina.'],["I'm studying computer engineering at university.",'Estudio ingeniería en computación en la universidad.'],['In my free time, I usually… because…','En mi tiempo libre, normalmente… porque…']],ojo:'"Yes." o "No." solos no alcanzan: siempre agregá un motivo o un ejemplo.'},
+ {h:'Fórmula para respuestas completas',tb:[['Paso','Ejemplo'],['Respondé','I really like cooking.'],['Explicá','It helps me relax after university.'],['Ejemplo','Last weekend I made pizza for my family.']]}],
+2:[{h:'Speaking Part 2: describir una foto',p:'Hablás **1 minuto** sobre una foto. Describí **quién**, **dónde**, **qué hacen**, **qué hay alrededor** y **cómo se sienten**. Si no sabés una palabra, describila: "a kind of…", "something you use to…".',ex:[['In this picture I can see…','En esta foto veo…'],['In the foreground / In the background…','En primer plano / Al fondo…'],['On the left / On the right there is…','A la izquierda / A la derecha hay…'],['They look happy. Maybe they are…','Parecen felices. Quizás están…'],["It's a kind of… / It's something you use to…",'Es una especie de… / Es algo que se usa para…']],ojo:'Usá present continuous para las acciones: "A woman is reading", no "A woman reads".'}],
+3:[{h:'Speaking Part 3: tarea en pareja',p:'Con tu compañero/a miran unas imágenes y **deciden juntos** algo (qué regalo comprar, qué actividad elegir). Lo importante es **conversar**: proponer, preguntar la opinión del otro y llegar a un acuerdo.',ex:[["Let's start with this one. What do you think?",'Empecemos por esta. ¿Qué te parece?'],["I think … would be a good idea because…",'Creo que… sería una buena idea porque…'],["That's true, but…",'Es verdad, pero…'],['How about…? / Why don\'t we choose…?','¿Qué tal…? / ¿Por qué no elegimos…?'],["So, shall we choose…?",'Entonces, ¿elegimos…?']],ojo:'No hables solo/a: hacele preguntas a tu compañero/a. Eso suma puntos en "Interactive Communication".'}],
+4:[{h:'Speaking Part 4: conversación',p:'Siguen hablando del tema de la Part 3, ahora con **preguntas más generales**. Mostrá que sabés dar **opiniones con motivos** y reaccionar a lo que dice el otro.',ex:[['In my opinion, … because…','En mi opinión… porque…'],['I agree with you. / I see what you mean, but…','Estoy de acuerdo. / Entiendo lo que decís, pero…'],['It depends. For example…','Depende. Por ejemplo…'],['What about you?','¿Y vos?']],ojo:'Si no entendiste la pregunta, pedí que la repitan: "Sorry, could you repeat that, please?" No resta puntos.'}],
+5:[{h:'El Speaking completo',p:'Dura **12–17 minutos** y se rinde **en pareja**.',tb:[['Parte','Qué pasa','Tiempo'],['1','Preguntas personales','2–3 min'],['2','Describir una foto (cada uno)','1 min c/u'],['3','Decidir juntos con imágenes','2–3 min'],['4','Conversación sobre el tema','3 min']]},
+ {h:'Lo que evalúan',tb:[['Criterio','Qué significa'],['Grammar and Vocabulary','Variedad y precisión'],['Discourse Management','Respuestas largas y ordenadas'],['Pronunciation','Que se entienda'],['Interactive Communication','Conversar con el otro']],ojo:'Hablar de más es mejor que hablar de menos: el examinador necesita escucharte para ponerte nota.'}]
+};
+const RLB=[
+ {h:'Reading: leé primero las preguntas',p:'Antes de leer el texto, mirá las preguntas y **subrayá las palabras clave**. Después buscá en el texto esa información: no hace falta entender cada palabra.',ojo:'Las respuestas casi nunca usan las mismas palabras del texto: buscá **sinónimos** (big = large, buy = get).'},
+ {h:'Listening: cuidado con el "but"',p:'En el Listening suelen aparecer **las tres opciones**, pero solo una es la correcta. Prestá atención a palabras que cambian la idea: **but, actually, in the end, instead**.',ex:[["We were going to fly, but the tickets were too expensive.",'Íbamos a volar, pero los pasajes eran muy caros.']],ojo:'Que escuches una palabra de la opción no significa que sea la correcta.'},
+ {h:'Reading: preguntas de opinión',p:'Algunas preguntas piden **qué siente o piensa** el autor. Buscá adjetivos y verbos de opinión: **I was surprised, I didn\'t expect, I loved, unfortunately**.'},
+ {h:'Listening: planes que cambian',p:'Es muy común que alguien diga un plan y después lo cambie. La respuesta es **lo último que deciden**.',ex:[["I'm meeting Sara at seven… oh no, let's make it eight.",'Me encuentro con Sara a las siete… no, mejor a las ocho.']]},
+ {h:'Listening: direcciones',p:'Repasá las frases para indicar el camino: aparecen mucho en el examen.',ex:[['Go straight on.','Seguí derecho.'],['Take the second turning on the left.','Doblá en la segunda a la izquierda.'],["It's opposite / next to / between…",'Está enfrente / al lado / entre…']]},
+ {h:'Reading: textos con reglas',p:'Carteles, avisos y mensajes cortos (Reading Part 1) suelen hablar de **lo que se puede, se debe o no se necesita hacer**. Fijate bien en los modales.',tb:[['En el cartel','Significa'],['must / have to','es obligatorio'],["mustn't / not allowed",'está prohibido'],["don't need to / don't have to",'no hace falta']]},
+ {h:'Listening: causas y consecuencias',p:'Prestá atención a **because, so, if, that\'s why**: muchas preguntas preguntan **por qué** pasó algo.'},
+ {h:'Reading: referencias',p:'Palabras como **it, this, they, which, who** remiten a algo dicho antes. Si una pregunta depende de ellas, volvé a la oración anterior para ver a qué se refieren.'},
+ {h:'Listening: gustos y preferencias',p:'Escuchá cómo expresan lo que les gusta o no: **I\'m into…, I can\'t stand…, I\'d rather…, I gave up…**. Muchas veces dicen lo que hacían antes y lo que hacen ahora.'},
+ {h:'Listening: lo que dijo otra persona',p:'A veces cuentan lo que otro les dijo: **My boss told me I could…**. Prestá atención a quién dijo qué.'},
+ {h:'Listening en el examen',p:'Son **4 partes** y cada audio **se escucha dos veces**. Usá la primera vez para elegir y la segunda para confirmar.',tb:[['Parte','Formato'],['1','7 audios cortos con imágenes'],['2','6 diálogos cortos, opción múltiple'],['3','Completar notas con palabras'],['4','Entrevista larga, opción múltiple']]}
+];
+const TH={
+/* ---------- UNIDAD 1 ---------- */
+'0-0':[{h:'Present simple',p:'Se usa para **rutinas, hábitos y verdades generales**. Con **he / she / it** se agrega **-s** (o **-es**).',tb:[['','Afirmativo','Negativo','Pregunta'],['I / you / we / they','work','don\'t work','Do you work?'],['he / she / it','works','doesn\'t work','Does she work?']],ex:[['She usually goes to work by bus.','Ella normalmente va al trabajo en colectivo.'],['Water boils at 100 degrees.','El agua hierve a 100 grados.']],ojo:'Después de doesn\'t o does, el verbo va **sin -s**: She doesn\'t like (no "doesn\'t likes").'},
+ {h:'Present continuous',p:'**am / is / are + verbo-ing** para lo que pasa **ahora** o en **esta época**.',ex:[["Look! It's raining.",'¡Mirá! Está lloviendo.'],["We're studying English this month.",'Este mes estamos estudiando inglés.']],tb:[['Palabras pista','Tiempo'],['usually, every day, often','Present simple'],['now, at the moment, look!, this week','Present continuous']]}],
+'0-1':[{h:'Adverbios de frecuencia',p:'Van **antes del verbo principal**, pero **después de "be"**.',tb:[['100%','always'],['','usually'],['','often'],['','sometimes'],['0%','never']],ex:[['I always go to the cinema on Fridays.','Siempre voy al cine los viernes.'],['She is never late.','Ella nunca llega tarde.']],ojo:'No digas "I go always": el adverbio va antes del verbo.'},
+ {h:'Verbos de estado',p:'Algunos verbos describen **estados**, no acciones, y **no se usan en -ing**: like, love, hate, want, know, understand, believe, need, have (= tener).',ex:[['I understand what you mean.','Entiendo lo que querés decir.'],['I have a new phone.','Tengo un teléfono nuevo.']],ojo:'"I\'m having a new phone" está mal; pero "I\'m having lunch" está bien, porque ahí have = comer.'}],
+'0-2':[{h:'Vocabulario: la rutina',ex:[['get up','levantarse'],['commute','viajar al trabajo o a la facultad'],['do the housework','hacer las tareas de la casa'],['have a nap','dormir la siesta'],['have breakfast / lunch / dinner','desayunar / almorzar / cenar']]},
+ {h:'Do, make y take',p:'En inglés muchas expresiones van con un verbo fijo (**colocaciones**). Conviene aprenderlas juntas.',tb:[['do','make','take'],['the dishes','a mistake','a break'],['homework','a cake','a photo'],['exercise','friends','a shower']],ojo:'Se dice "take a break", no "do a break".'}],
+'0-3':[RLB[0],{h:'Cómo es el Reading del B1',tb:[['Parte','Formato'],['1','5 textos cortos (carteles, mensajes)'],['2','Unir 5 personas con 8 textos'],['3','Texto largo, opción múltiple'],['4','Texto con 5 oraciones quitadas'],['5','Huecos de vocabulario (opción múltiple)'],['6','Huecos para escribir una palabra']],ojo:'Tenés 45 minutos para las 6 partes: no te quedes trabado en una pregunta.'}],
+'0-4':[WRB.Email[0],{h:'Frases para hablar de tu rutina',ex:[['On weekdays, I get up at seven and…','Entre semana me levanto a las siete y…'],['At weekends, I usually relax and…','Los fines de semana normalmente descanso y…'],["I'd like to change… because…",'Me gustaría cambiar… porque…']],ojo:'Contá con detalles concretos (horarios, lugares, personas): eso muestra vocabulario.'}],
+'0-5':SPB[1],
+/* ---------- UNIDAD 2 ---------- */
+'1-0':[{h:'Past simple',p:'Para **acciones terminadas** en el pasado: yesterday, last week, two years ago. Los regulares terminan en **-ed**; los irregulares hay que aprenderlos.',tb:[['Verbo','Pasado'],['go','went'],['see','saw'],['buy','bought'],['take','took'],['have','had']],ex:[['Last summer we went to Brazil.','El verano pasado fuimos a Brasil.'],["I didn't see the film yesterday.",'Ayer no vi la película.']],ojo:'Con didn\'t y did, el verbo vuelve a la forma base: I didn\'t go (no "didn\'t went").'},
+ {h:'Past continuous',p:'**was / were + -ing** para la **escena de fondo** o una acción que **fue interrumpida**.',ex:[['While I was cooking dinner, the phone rang.','Mientras cocinaba, sonó el teléfono.'],['It was raining when we arrived.','Estaba lloviendo cuando llegamos.']],ojo:'La acción larga va en continuous; la corta que interrumpe, en past simple.'}],
+'1-1':[{h:'Used to',p:'Para **hábitos o estados del pasado** que **ya no pasan**.',tb:[['Forma','Ejemplo'],['Afirmativo','I used to live in Rosario.'],['Negativo',"I didn't use to like vegetables."],['Pregunta','Did you use to play with dolls?']],ex:[['I used to play tennis, but now I prefer running.','Antes jugaba al tenis, pero ahora prefiero correr.']],ojo:'En negativo y pregunta se escribe **use to**, sin d: "didn\'t use to".'}],
+'1-2':[{h:'Vocabulario: viajes',ex:[['luggage','equipaje'],['departure / arrival','salida / llegada'],['sightseeing','recorrer lugares turísticos'],['book a room','reservar una habitación'],['The flight was delayed.','El vuelo se demoró.']]},
+ {h:'Trip, travel y journey',tb:[['Palabra','Uso'],['trip','un viaje corto con ida y vuelta: a trip to Córdoba'],['travel','viajar (verbo): I love travelling'],['journey','el trayecto: The journey took six hours']],ojo:'"Travel" casi nunca va como sustantivo contable: no digas "a travel".'}],
+'1-3':[RLB[1],{h:'Palabras que cambian el plan',ex:[['in the end','al final'],['instead','en cambio'],['actually','en realidad'],['unfortunately','lamentablemente']]}],
+'1-4':WRB.Story,
+'1-5':SPB[2],
+/* ---------- UNIDAD 3 ---------- */
+'2-0':[{h:'Present perfect',p:'**have / has + participio**. Une el **pasado con el presente**: experiencias de vida, cosas que empezaron antes y siguen.',tb:[['','Afirmativo','Pregunta'],['I / you / we / they','I have seen','Have you seen…?'],['he / she / it','She has gone','Has she gone…?']],ex:[['Have you ever been to Europe?','¿Alguna vez fuiste a Europa?'],["I've never eaten sushi.",'Nunca comí sushi.']]},
+ {h:'For y since',tb:[['for + período','since + punto de inicio'],['for ten years','since 2019'],['for two weeks','since Monday'],['for a long time','since I was a child']],ex:[['She has lived here since 2019.','Vive acá desde 2019.'],["I've known Pablo for five years.",'Conozco a Pablo hace cinco años.']],ojo:'En español decimos "hace cinco años que…", pero en inglés va present perfect con for.'}],
+'2-1':[{h:'Present perfect o past simple',p:'Si decís **cuándo** pasó, va **past simple**. Si no importa cuándo, o sigue teniendo efecto ahora, va **present perfect**.',ex:[["I've lost my keys. I can't find them.",'Perdí las llaves. No las encuentro.'],['I lost my keys yesterday, but I found them.','Ayer perdí las llaves, pero las encontré.']],ojo:'Nunca uses present perfect con yesterday, last week o in 2020.'},
+ {h:'Just, already, yet',tb:[['Palabra','Significado','Posición'],['just','recién','antes del participio'],['already','ya','antes del participio'],['yet','ya (pregunta) / todavía (negativo)','al final']],ex:[["I've just finished.",'Recién terminé.'],["Have you finished yet? — Not yet.",'¿Ya terminaste? — Todavía no.']]},
+ {h:'Been o gone',ex:[["She's been to Paris.",'Fue a París (y volvió).'],["She's gone to Paris.",'Se fue a París (todavía está allá).']]}],
+'2-2':[{h:'Adjetivos con -ed y con -ing',p:'**-ing** describe lo que **causa** la sensación; **-ed** describe cómo **se siente** la persona.',tb:[['-ing (la cosa)','-ed (la persona)'],['boring','bored'],['exciting','excited'],['tiring','tired'],['surprising','surprised']],ex:[['The film was really boring.','La película fue muy aburrida.'],['I was bored, so I left.','Estaba aburrido/a, así que me fui.']],ojo:'"I am boring" significa "soy aburrido/a", no "estoy aburrido/a".'}],
+'2-3':[RLB[2],{h:'Palabras que muestran opinión',ex:[["I was surprised that…",'Me sorprendió que…'],["I didn't expect…",'No esperaba…'],['It turned out to be…','Resultó ser…']]}],
+'2-4':WRB.Article,
+'2-5':SPB[3],
+/* ---------- UNIDAD 4 ---------- */
+'3-0':[{h:'Tres formas de hablar del futuro',tb:[['Forma','Uso','Ejemplo'],['will','decisión en el momento, promesa',"I'll make you a coffee."],['going to','plan ya decidido o evidencia',"It's going to rain."],['present continuous','plan acordado con hora o lugar',"We're having dinner with my parents tonight."]],ex:[['Look at those clouds! It\'s going to rain.','¡Mirá esas nubes! Va a llover.'],["I'm tired. — Sit down, I'll make you a tea.",'Estoy cansado/a. — Sentate, te hago un té.']],ojo:'Para algo que decidís justo ahora, usá will, no going to.'}],
+'3-1':[{h:'Más usos del futuro',tb:[['Forma','Uso'],["won't",'promesa de no hacer algo'],['Shall I…?','ofrecer ayuda'],['present simple','horarios (trenes, películas)'],['might / may','posibilidad']],ex:[["Don't worry, I won't tell anyone.",'Tranquilo/a, no le voy a contar a nadie.'],['What time does the film start?','¿A qué hora empieza la película?'],['It might rain later.','Puede que llueva más tarde.']]},
+ {h:'When, as soon as, if + presente',p:'Después de **when, as soon as, if, before, after** con sentido futuro, va **presente**, no will.',ex:[["When I get home, I'll call you.",'Cuando llegue a casa, te llamo.']],ojo:'No digas "When I will get home".'}],
+'3-2':[{h:'Vocabulario: el clima',ex:[['sunny / cloudy / foggy','soleado / nublado / con niebla'],['a storm','una tormenta'],['the forecast','el pronóstico'],["It's freezing.",'Hace un frío terrible.']]},
+ {h:'Look forward to + -ing',p:'Significa "tener muchas ganas de". Después de **to** va un **sustantivo o verbo con -ing**.',ex:[["I'm looking forward to seeing you.",'Tengo muchas ganas de verte.']],ojo:'No es "looking forward to see": acá "to" es una preposición.'}],
+'3-3':[RLB[3],{h:'Frases para cambiar planes',ex:[["Let's make it eight instead.",'Mejor hagámoslo a las ocho.'],["Something's come up.",'Me surgió algo.'],['Can we put it off until Friday?','¿Lo podemos pasar al viernes?']]}],
+'3-4':[WRB.Email[0],{h:'Frases para planes e invitaciones',ex:[["Would you like to come…?",'¿Te gustaría venir…?'],["I'm planning to…",'Tengo pensado…'],["We could meet at… What do you think?",'Podríamos encontrarnos en… ¿Qué te parece?'],["I'm afraid I can't because…",'Me temo que no puedo porque…']]}],
+'3-5':SPB[4],
+/* ---------- UNIDAD 5 ---------- */
+'4-0':[{h:'Comparativos y superlativos',tb:[['Adjetivo','Comparativo','Superlativo'],['cheap (corto)','cheaper than','the cheapest'],['big (C-V-C)','bigger than','the biggest'],['easy (-y)','easier than','the easiest'],['expensive (largo)','more expensive than','the most expensive'],['good','better than','the best'],['bad','worse than','the worst']],ex:[['This shop is cheaper than the one near my house.','Este negocio es más barato que el de cerca de casa.'],["It's the best restaurant in town.",'Es el mejor restaurante de la ciudad.']],ojo:'Nunca juntes las dos formas: "more cheaper" está mal.'},
+ {h:'As … as',p:'Para decir que dos cosas son **iguales** (o no).',ex:[["My flat is as big as yours.",'Mi departamento es tan grande como el tuyo.'],["It isn't as cold as yesterday.",'No hace tanto frío como ayer.']]}],
+'4-1':[{h:'Too y enough',tb:[['Forma','Significado','Ejemplo'],['too + adjetivo','demasiado',"It's too expensive."],['adjetivo + enough','suficientemente',"It isn't big enough."],['enough + sustantivo','suficiente',"There aren't enough chairs."]],ojo:'Enough va **después** del adjetivo pero **antes** del sustantivo.'},
+ {h:'Cuantificadores',tb:[['Contables (chairs)','Incontables (money)'],['many','much'],['a few (algunos)','a little (un poco)'],['few (pocos)','little (poco)']],ex:[["There's some milk, but there aren't any eggs.",'Hay algo de leche, pero no hay huevos.']],ojo:'Some en afirmaciones; any en preguntas y negativos.'}],
+'4-2':[{h:'Vocabulario: compras',ex:[['receipt','ticket, comprobante'],['refund','reembolso'],['a bargain','una ganga'],['try on','probarse (ropa)'],['on sale','en oferta']]},
+ {h:'Fit o suit',tb:[['Verbo','Significado'],['fit','quedar bien de talle'],['suit','quedar bien de estilo'],['match','combinar con algo']],ex:[["These jeans don't fit me. They're too small.",'Estos jeans no me entran. Son muy chicos.'],['That colour really suits you.','Ese color te queda muy bien.']]}],
+'4-3':[RLB[4],{h:'En el negocio',ex:[['Can I try these on, please?','¿Me los puedo probar?'],['Do you have this in a smaller size?','¿Lo tenés en un talle más chico?'],["I'd like to return this.",'Quisiera devolver esto.']]}],
+'4-4':[WRB.Article[0],{h:'Frases para describir un lugar',ex:[["It's located in… / It's close to…",'Queda en… / Está cerca de…'],["It's the perfect place for…",'Es el lugar perfecto para…'],["What I like most about it is…",'Lo que más me gusta es…']]}],
+'4-5':[SPB[2][0],{h:'Vocabulario para lugares en fotos',ex:[['a crowded street','una calle llena de gente'],['a shopping centre','un shopping'],['a market stall','un puesto de feria'],['customers / a shop assistant','clientes / un vendedor']]}],
+/* ---------- UNIDAD 6 ---------- */
+'5-0':[{h:'Obligación y prohibición',tb:[['Modal','Significado','Ejemplo'],['must / have to','es obligatorio','You must wear a helmet.'],["mustn't",'está prohibido',"You mustn't smoke here."],["don't have to",'no hace falta',"You don't have to bring food."],['should','consejo','You should see a doctor.']],ojo:'"Mustn\'t" y "don\'t have to" no son lo mismo: uno prohíbe y el otro dice que no es necesario.'}],
+'5-1':[{h:'Más modales',tb:[['Modal','Uso','Ejemplo'],['had to','obligación en pasado','Yesterday I had to work late.'],['Could you…?','pedir algo amablemente','Could you help me, please?'],['must','deducción segura','She must be at home.'],["can't",'imposible',"He can't be in Japan."],['might','posible','It might be his car.']],ojo:'Must no tiene pasado: para el pasado de must, usá had to.'}],
+'5-2':[{h:'Vocabulario: salud',ex:[['a sore throat','dolor de garganta'],['a cough','tos'],['a headache','dolor de cabeza'],['I sprained my ankle.','Me torcí el tobillo.'],['a nurse','un/a enfermero/a'],['a prescription','una receta médica']]},
+ {h:'Cómo decir que algo te duele',ex:[['My back hurts.','Me duele la espalda.'],["I've got a temperature.",'Tengo fiebre.'],['I feel sick.','Tengo náuseas.']],ojo:'"I have a pain in my head" se entiende, pero suena mejor "I have a headache".'}],
+'5-3':[RLB[5]],
+'5-4':[WRB.Email[0],{h:'Frases para dar consejos',ex:[['You should…','Deberías…'],['If I were you, I would…','Yo en tu lugar…'],['Why don\'t you…?','¿Por qué no…?'],["Don't forget to…",'No te olvides de…']]}],
+'5-5':[SPB[3][0],{h:'Frases para sugerir y elegir',ex:[["I think the most important thing is…",'Creo que lo más importante es…'],["This one isn't very useful because…",'Esta no es muy útil porque…'],["Shall we go for…?",'¿Elegimos…?']]}],
+/* ---------- UNIDAD 7 ---------- */
+'6-0':[{h:'Zero y first conditional',tb:[['Tipo','Estructura','Uso'],['Zero','if + presente, presente','verdades generales'],['First','if + presente, will + verbo','algo posible en el futuro']],ex:[['If you heat ice, it melts.','Si calentás hielo, se derrite.'],["If it rains tomorrow, we'll stay at home.",'Si llueve mañana, nos quedamos en casa.']],ojo:'Nunca va will después de if: "If it will rain" está mal.'}],
+'6-1':[{h:'Second conditional',p:'Para situaciones **imaginarias** o poco probables: **if + pasado, would + verbo**.',ex:[['If I were you, I would talk to her.','Yo en tu lugar hablaría con ella.'],['If people used public transport more, there would be less pollution.','Si la gente usara más el transporte público, habría menos contaminación.']],ojo:'Con if se usa **were** para todas las personas: If I were, if she were.'},
+ {h:'Unless, when, as soon as',tb:[['Palabra','Significado'],['unless','a menos que (= if not)'],['when','cuando (seguro que pasa)'],['as soon as','apenas, en cuanto']],ex:[["We'll miss the bus unless we hurry.",'Vamos a perder el colectivo a menos que nos apuremos.']]}],
+'6-2':[{h:'Vocabulario: medio ambiente',ex:[['rubbish','basura'],['recycle','reciclar'],['waste','desperdiciar, residuos'],['climate change','cambio climático'],['pollution','contaminación'],['save energy','ahorrar energía']]},
+ {h:'Verbos útiles',ex:[['reduce','reducir'],['reuse','reutilizar'],['protect','proteger'],['turn off the lights','apagar las luces']]}],
+'6-3':[RLB[6]],
+'6-4':[WRB.Article[0],{h:'Frases para dar tu opinión',ex:[["I strongly believe that…",'Creo firmemente que…'],["On the one hand… On the other hand…",'Por un lado… Por otro lado…'],["If everyone…, the world would…",'Si todos…, el mundo…']]}],
+'6-5':[SPB[4][0],{h:'Frases para reaccionar',ex:[["That's a good point.",'Es un buen punto.'],["I'm not sure about that.",'No estoy seguro/a de eso.'],["I hadn't thought about that.",'No lo había pensado.']]}],
+/* ---------- UNIDAD 8 ---------- */
+'7-0':[{h:'Voz pasiva',p:'**be + participio**. Se usa cuando importa más **la acción** o **el objeto** que quién la hace. Para decir quién lo hizo, usá **by**.',tb:[['Tiempo','Pasiva'],['Presente','English is spoken in many countries.'],['Pasado','The telephone was invented by Bell.'],['Plural','These phones are made in China.']],ojo:'El verbo "be" tiene que concordar: is / are, was / were.'}],
+'7-1':[{h:'Pronombres relativos',tb:[['Pronombre','Para','Ejemplo'],['who','personas',"That's the man who fixed my computer."],['which','cosas',"This is the app which I use."],['where','lugares',"That's the shop where I bought it."],['whose','de quién',"She's the girl whose phone broke."]],ex:[['My cousin, who works in Canada, sent me a gift.','Mi primo, que trabaja en Canadá, me mandó un regalo.']],ojo:'That puede reemplazar a who o which, pero **no** entre comas.'}],
+'7-2':[{h:'Vocabulario: tecnología',ex:[['download','descargar'],['charge (a phone)','cargar (un teléfono)'],['screen','pantalla'],['log in / log out','iniciar / cerrar sesión'],['switch on / switch off','encender / apagar']]},
+ {h:'Phrasal verbs de tecnología',ex:[['plug in','enchufar'],['back up','hacer una copia de seguridad'],['set up','configurar, instalar']]}],
+'7-3':[RLB[7]],
+'7-4':[WRB.Email[0],{h:'Frases para pedir información o reclamar',ex:[["I'm writing about…",'Te escribo por…'],["Could you tell me…?",'¿Podrías decirme…?'],["Unfortunately, … doesn't work.",'Lamentablemente,… no funciona.'],["I'd be grateful if you could…",'Te agradecería si pudieras…']]}],
+'7-5':[SPB[2][0],{h:'Vocabulario para fotos con tecnología',ex:[['They are looking at a laptop.','Están mirando una notebook.'],['She is holding a phone.','Ella tiene un teléfono en la mano.'],['It looks like an office.','Parece una oficina.']]}],
+/* ---------- UNIDAD 9 ---------- */
+'8-0':[{h:'Gerundio o infinitivo',tb:[['Verbo + -ing','Verbo + to'],['enjoy','want'],['finish','decide'],['mind','hope'],["can't stand",'need'],['stop','would like']],ex:[['I enjoy hiking in the mountains.','Disfruto hacer senderismo en la montaña.'],['She decided to take a guitar course.','Decidió hacer un curso de guitarra.']],ojo:'Después de preposición siempre va -ing: good at cooking, interested in learning.'},
+ {h:'El -ing como sujeto',ex:[['Swimming is good for you.','Nadar hace bien.'],['Reading helps me relax.','Leer me ayuda a relajarme.']]}],
+'8-1':[{h:'Phrasal verbs clave',p:'Verbo + partícula, con un significado nuevo. Conviene aprenderlos con un ejemplo.',ex:[['take up','empezar un hobby'],['give up','dejar de hacer algo'],['look for','buscar'],['look after','cuidar'],['run out of','quedarse sin'],['come across','encontrarse con algo por casualidad'],['turn down','bajar (volumen) / rechazar']],ojo:'Si el objeto es un pronombre, va en el medio: turn it down (no "turn down it").'}],
+'8-2':[{h:'Play, go y do',tb:[['play','go','do'],['football','swimming','yoga'],['board games','cycling','karate'],['the guitar','hiking','gardening']],ex:[['I do karate twice a week.','Hago karate dos veces por semana.'],['We go cycling every Sunday.','Salimos a andar en bici todos los domingos.']],ojo:'Con deportes en -ing se usa go: go running, go skiing.'}],
+'8-3':[RLB[8]],
+'8-4':[WRB.Story[0],{h:'Vocabulario para historias de tiempo libre',ex:[['It was the best day of my life.','Fue el mejor día de mi vida.'],["I couldn't believe my eyes.",'No lo podía creer.'],['We burst out laughing.','Nos tentamos de risa.']]}],
+'8-5':[SPB[3][0],{h:'Frases para comparar opciones',ex:[["This one is more fun than…",'Esta es más divertida que…'],["It would be cheaper to…",'Sería más barato…'],["I'd rather… because…",'Prefiero… porque…']]}],
+/* ---------- UNIDAD 10 ---------- */
+'9-0':[{h:'Estilo indirecto',p:'Para contar lo que dijo alguien, el verbo **retrocede un tiempo**.',tb:[['Dijo','Contado'],['am / is','was'],['will','would'],['can','could'],['have done','had done'],['like','liked']],ex:[['"I\'m tired." → She said she was tired.','"Estoy cansada." → Dijo que estaba cansada.'],['"We will help you." → They said they would help me.','"Te vamos a ayudar." → Dijeron que me ayudarían.']]},
+ {h:'Say, tell y preguntas indirectas',tb:[['Verbo','Uso'],['say (that)','say + lo que dijo'],['tell','tell + persona + lo que dijo']],ex:[['She told me she was busy.','Me dijo que estaba ocupada.'],['She asked me where I worked.','Me preguntó dónde trabajaba.']],ojo:'En preguntas indirectas va orden de afirmación: "where I worked", no "where did I work".'}],
+'9-1':[{h:'Conectores',tb:[['Conector','Significado','Va con'],['however','sin embargo','al principio, con coma'],['although','aunque','+ oración'],['despite','a pesar de','+ sustantivo o -ing'],['so','así que','resultado'],['because','porque','motivo']],ex:[["I studied a lot. However, I didn't pass.",'Estudié mucho. Sin embargo, no aprobé.'],['Although it was raining, we went for a walk.','Aunque llovía, salimos a caminar.'],['Despite the rain, we went out.','A pesar de la lluvia, salimos.']],ojo:'No digas "despite it was raining": con una oración, usá although.'}],
+'9-2':[{h:'Vocabulario: trabajo y estudio',ex:[['apply for a job','postularse a un trabajo'],['salary','sueldo'],['a job interview','una entrevista de trabajo'],['take an exam','rendir un examen'],['pass / fail an exam','aprobar / desaprobar un examen'],['do a course','hacer un curso']],ojo:'"Take an exam" es rendirlo; "pass" es aprobarlo.'}],
+'9-3':[RLB[9]],
+'9-4':[WRB.Email[0],{h:'Frases para un email más formal',ex:[['Dear Mr / Ms…,','Estimado/a…'],["I'm writing to ask about…",'Le escribo para consultar sobre…'],['I look forward to hearing from you.','Quedo a la espera de su respuesta.'],['Kind regards,','Saludos cordiales,']]}],
+'9-5':[SPB[4][0],{h:'Frases para hablar de trabajo y estudio',ex:[["In the future, I'd like to work as…",'En el futuro me gustaría trabajar como…'],["The most important thing in a job is…",'Lo más importante en un trabajo es…'],["It's better to… than to…",'Es mejor… que…']]}],
+/* ---------- UNIDAD 11 · REPASO ---------- */
+'10-0':[{h:'Repaso: tiempos verbales',tb:[['Tiempo','Ejemplo'],['Present simple','I work every day.'],['Present continuous',"I'm working now."],['Past simple','I worked yesterday.'],['Past continuous','I was working when you called.'],['Present perfect',"I've worked here since 2020."],['Futuro',"I'll work / I'm going to work."]]},
+ {h:'Repaso: condicionales y pasiva',ex:[["If it rains, I'll stay home.",'Si llueve, me quedo en casa.'],["If I had more money, I'd travel more.",'Si tuviera más plata, viajaría más.'],['The museum is visited by thousands of tourists.','El museo es visitado por miles de turistas.']]}],
+'10-1':[{h:'Reading Parts 5 y 6: huecos',p:'En la **Part 5** elegís la palabra entre 4 opciones; casi siempre es una **colocación** o una **preposición**. En la **Part 6** escribís **una sola palabra**: artículos, preposiciones, pronombres, auxiliares.',ex:[['take up running','empezar a correr'],['for five minutes','durante cinco minutos'],['persuade someone to join','convencer a alguien de sumarse']],ojo:'Leé la oración completa antes de elegir: la palabra de después del hueco suele dar la pista.'}],
+'10-2':[RLB[0],{h:'Reading Part 3: texto largo',p:'Las preguntas siguen **el orden del texto**. La última pregunta suele ser sobre **el texto entero** (la idea general o la opinión del autor).'}],
+'10-3':[RLB[10]],
+'10-4':[{h:'Writing en el examen',p:'Tenés **45 minutos** para dos textos: el **Email** (obligatorio) y **un Article o una Story** (elegís uno). Cada uno de unas **100 palabras**.',tb:[['Criterio','Qué miran'],['Content','¿Respondiste todo lo que pedían?'],['Communicative Achievement','¿El estilo es el adecuado?'],['Organisation','¿Usaste párrafos y conectores?'],['Language','¿Hay variedad y pocos errores?']]},
+ {h:'Antes de entregar, revisá',ex:[['Did I answer every point?','¿Respondí cada punto?'],['Did I use paragraphs and linking words?','¿Usé párrafos y conectores?'],['Did I check verbs, -s and articles?','¿Revisé verbos, -s y artículos?']]}],
+'10-5':SPB[5]
+};
+
 /* ======================= GUÍAS ======================= */
 const GUIDE=[
 ['Present simple para rutinas y verdades generales: I work, she works (con he/she/it se agrega -s).','Negativo y pregunta: don\'t / doesn\'t + verbo base; do / does + sujeto + verbo.','Present continuous (am/is/are + -ing) para lo que pasa ahora o en esta época: I\'m studying this month.','Los verbos de estado (like, love, know, understand, want, have = tener) no van en -ing.','Adverbios de frecuencia (always, usually, never) antes del verbo, pero después de "be": She is never late.'],
@@ -1097,9 +1268,42 @@ function startLesson(u,l,list,restore,diag){
   if(restore)Object.assign(L,restore);
   $('#ls').classList.add('on');document.body.style.overflow='hidden';
   $('#combo').textContent='';
+  const tk=u+'-'+l;L.thc=!diag&&!list?TH[tk]:null;$('#thb').hidden=!L.thc;
+  if(L.thc&&!restore&&!prof().done[tk]){L.th=0;showTheory();return}
   show();
 }
-function closeLesson(){$('#ls').classList.remove('on');$('#quit').classList.remove('on');document.body.style.overflow='';L=null;try{speechSynthesis.cancel()}catch(e){}tts?.stop?.();render()}
+/* ---------- teoría ---------- */
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+function thCard(t,anim){
+  return `<div class="tcard${anim?' in':''}"><h3>${esc(t.h)}</h3>${t.p?`<p>${md(t.p)}</p>`:''}
+    ${t.tb?`<div class="tbw"><table class="ttb"><tr>${t.tb[0].map(x=>`<th>${esc(x)}</th>`).join('')}</tr>${t.tb.slice(1).map(r=>`<tr>${r.map(x=>`<td>${md(x)}</td>`).join('')}</tr>`).join('')}</table></div>`:''}
+    ${t.ex?`<div class="tex">${t.ex.map(([en,es])=>`<div class="exr"><button class="spk xs" type="button" data-say="${esc(en)}" aria-label="Escuchar">${IC.spk}</button><div><b>${esc(en)}</b><span>${esc(es)}</span></div></div>`).join('')}</div>`:''}
+    ${t.ojo?`<div class="ojo"><i>Ojo</i><span>${md(t.ojo)}</span></div>`:''}</div>`;
+}
+const BOOK='<svg viewBox="0 0 24 24"><path d="M5 3.5h11a3 3 0 0 1 3 3v14H8a3 3 0 0 1-3-3z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M5 17.5a3 3 0 0 1 3-3h11" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>';
+function showTheory(){
+  const n=L.thc.length,k=L.th,last=k===n-1;
+  $('#lprog').style.width=Math.max(3,(k+1)/(n+1)*12)+'%';
+  answer=null;checked=false;foot('','','');$('#lb').scrollTop=0;
+  const names=U[L.u].names||NAMES;
+  $('#lc').innerHTML=`<p class="kind thk">${BOOK}Antes de practicar</p>
+    ${k===0?`<div class="say">${mascot('cheer')}<div class="sb">Primero, lo que necesitás saber para <b>${esc(names[L.l])}</b>. Tocá los parlantes para escuchar los ejemplos.</div></div>`:''}
+    ${thCard(L.thc[k],true)}
+    ${n>1?`<div class="tdots">${L.thc.map((_,i)=>`<i class="${i===k?'on':''}"></i>`).join('')}</div>`:''}`;
+  $('#lmsg').innerHTML='<button class="skip" id="thskip" type="button">Saltar teoría</button>';
+  $('#thskip').addEventListener('click',()=>{L.th=null;SND.tap();show()});
+  setGo(last?'¡A practicar!':'Siguiente',true);
+}
+function openTheory(){
+  if(!L||!L.thc)return;
+  const names=U[L.u].names||NAMES;
+  $('#thm').innerHTML=mascot('happy');$('#tht').textContent=names[L.l]+' · Teoría';
+  $('#thl').innerHTML=L.thc.map(t=>thCard(t)).join('');$('#thd').classList.add('on');$('#thd>div').scrollTop=0;
+}
+$('#thb').addEventListener('click',()=>{SND.tap();openTheory()});
+$('#thx').addEventListener('click',()=>$('#thd').classList.remove('on'));
+$('#thd').addEventListener('click',e=>{if(e.target.id==='thd'){$('#thd').classList.remove('on');return}const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say,false)});
+function closeLesson(){$('#ls').classList.remove('on');$('#thd').classList.remove('on');$('#quit').classList.remove('on');document.body.style.overflow='';L=null;try{speechSynthesis.cancel()}catch(e){}tts?.stop?.();render()}
 $('#close').addEventListener('click',()=>{if(L&&L.i>0&&!L.done){$('#qm').innerHTML=mascot('sad');$('#quit').classList.add('on')}else closeLesson()});
 $('#qstay').addEventListener('click',()=>$('#quit').classList.remove('on'));
 $('#qgo').addEventListener('click',closeLesson);
@@ -1167,7 +1371,7 @@ function playBtns(say){
 }
 $('#lc').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say,!!b.dataset.slow)});
 document.addEventListener('keydown',e=>{
-  if(!L||!$('#ls').classList.contains('on')||$('#quit').classList.contains('on'))return;
+  if(!L||!$('#ls').classList.contains('on')||$('#quit').classList.contains('on')||$('#thd').classList.contains('on'))return;
   const tag=(e.target.tagName||'').toLowerCase();
   if(e.key==='Enter'&&tag!=='textarea'){const g=$('#go');if(!g.disabled){e.preventDefault();g.click()}return}
   if(tag==='input'||tag==='textarea')return;
@@ -1176,6 +1380,7 @@ document.addEventListener('keydown',e=>{
 $('#go').addEventListener('click',()=>{
   if(!L)return;
   if(L.done){closeLesson();return}
+  if(L.th!=null){if(L.th<L.thc.length-1){L.th++;SND.tap();showTheory()}else{L.th=null;SND.ok();show()}return}
   const it=L.its[L.queue[L.i]];
   if(checked||it.t==='wr'||it.t==='sp'){next();return}
   if(it.t==='mc'||it.t==='li'){
