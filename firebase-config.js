@@ -1,15 +1,10 @@
-// Pegá acá la configuración de tu app web de Firebase
-// (Consola de Firebase → Configuración del proyecto → Tus apps → Configuración del SDK).
-// Estos datos no son secretos: lo que protege el progreso son las reglas de Firestore.
-// Mientras esté en null, la app funciona igual pero guarda el progreso solo en el dispositivo.
-window.FIREBASE_CONFIG = null;
-/* Ejemplo:
+// Configuración de la app web de Firebase (proyecto camino-b1).
+// Estos datos no son secretos: lo que protege el progreso son las reglas de Firestore (firestore.rules).
 window.FIREBASE_CONFIG = {
-  apiKey: "...",
-  authDomain: "tu-proyecto.firebaseapp.com",
-  projectId: "tu-proyecto",
-  storageBucket: "tu-proyecto.appspot.com",
-  messagingSenderId: "...",
-  appId: "..."
+  apiKey: "AIzaSyCG6BX24OhZKfQCLR_ZggGZ3Cd1wBJ-IVc",
+  authDomain: "camino-b1.firebaseapp.com",
+  projectId: "camino-b1",
+  storageBucket: "camino-b1.firebasestorage.app",
+  messagingSenderId: "494151697187",
+  appId: "1:494151697187:web:4775ea59bf8a8f58250296"
 };
-*/
