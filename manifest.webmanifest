@@ -1,0 +1,29 @@
+{
+  "name": "Camino al B1",
+  "short_name": "Camino B1",
+  "description": "Preparación para el Cambridge B1 Preliminary",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#121722",
+  "theme_color": "#1f5ad8",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

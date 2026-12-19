@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camino al B1</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f5ad8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Camino B1">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121722);--ink:light-dark(#3c3c4a,#eef1f8);--strong:light-dark(#1e2030,#ffffff);--soft:light-dark(#8a8fa3,#98a0b8);
+--line:light-dark(#e5e7ef,#2a3142);--card:light-dark(#f7f8fc,#182031);
+--blue:#1f5ad8;--blues:#1745a8;--red:#e5383b;--reds:#b52428;--gold:#ffc31f;--golds:#e0a400;
+--ok:#2bb35e;--oks:#1f8a47;--okbg:light-dark(#d9f7e5,#11301f);--okink:light-dark(#1f8a47,#58d98a);
+--badbg:light-dark(#ffe1e2,#3a1619);--badink:light-dark(#c92a2e,#ff7a7d);
+--lock:light-dark(#e5e7ef,#2a3142);--locks:light-dark(#c9ccd8,#1c2230);--flame:#ff9600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:700 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1;color:var(--strong);font-weight:900}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+svg{display:block}
+/* botones 3D */
+.btn{--c:var(--blue);--s:var(--blues);border:0;border-radius:16px;background:var(--c);color:#fff;padding:13px 22px;font-weight:900;font-size:15px;letter-spacing:.6px;text-transform:uppercase;box-shadow:0 4px 0 var(--s);min-height:50px;transition:filter .15s}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:translateY(4px);box-shadow:none}
+.btn:disabled{--c:var(--lock);--s:var(--locks);color:var(--soft);cursor:default;filter:none;transform:none;box-shadow:0 4px 0 var(--s)}
+.btn.ghost{--c:var(--bg);--s:var(--line);color:var(--blue);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.ok{--c:var(--ok);--s:var(--oks)}.btn.bad{--c:var(--red);--s:var(--reds)}
+/* barra superior */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+.top .in{max-width:1120px;margin:0 auto;padding:8px max(16px,3vw);display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:8px;margin-right:auto;font-weight:900;font-size:22px;color:var(--blue)}
+.brand svg{width:40px;height:40px}
+.chip{display:flex;align-items:center;gap:6px;font-weight:900;font-size:17px;padding:8px 10px;border-radius:12px;min-height:44px;border:0;background:none}
+.chip svg{width:26px;height:26px}
+.chip.fl{color:var(--flame)}.chip.xp{color:var(--blue)}.chip.dy{color:var(--red)}
+.avatar{width:44px;height:44px;border-radius:50%;border:0;background:var(--red);color:#fff;font-weight:900;font-size:19px;box-shadow:0 3px 0 var(--reds)}
+/* layout */
+.layout{max-width:1120px;margin:0 auto;padding:0 max(16px,3vw);display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
+.side{position:sticky;top:78px;display:grid;gap:16px;padding:24px 0}
+.card{border:2px solid var(--line);border-radius:18px;padding:16px 18px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{margin:4px 0;color:var(--soft);font-size:15px}
+.goalrow{display:flex;gap:14px;align-items:center}
+.goalrow svg{width:64px;height:70px;flex:none}
+.pb{height:18px;background:var(--lock);border-radius:99px;overflow:hidden;position:relative}
+.pb i{display:block;height:100%;border-radius:99px;background:var(--gold);transition:width .5s cubic-bezier(.3,1.4,.6,1);position:relative}
+.pb i::after{content:"";position:absolute;left:8px;right:8px;top:4px;height:4px;border-radius:9px;background:rgba(255,255,255,.45)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;font-size:13px;color:var(--soft)}
+.week span{display:grid;place-items:center;width:34px;height:34px;margin:4px auto 0;border-radius:50%;background:var(--lock)}
+.week .on span{background:var(--flame)}
+.week .on svg{width:20px;height:20px}
+.week .td{color:var(--strong)}.week .td span{outline:3px solid var(--flame);outline-offset:2px}
+.big{font-size:44px;font-weight:900;color:var(--red);line-height:1}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;color:var(--ink)}
+.tg input{appearance:none;width:52px;height:30px;border-radius:99px;background:var(--lock);position:relative;cursor:pointer;flex:none;margin:0;transition:background .2s}
+.tg input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.15);transition:left .2s}
+.tg input:checked{background:var(--blue)}.tg input:checked::after{left:25px}
+.sync{font-size:13px;color:var(--soft);font-weight:700}
+/* unidades */
+.unit{margin:24px 0 4px}
+.uh{--c:var(--blue);--s:var(--blues);background:var(--c);box-shadow:0 5px 0 var(--s);color:#fff;border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.uh small{display:block;font-weight:900;opacity:.85;font-size:14px}
+.uh h2{color:#fff;font-size:clamp(20px,2.6vw,24px)}
+.uh p{margin:4px 0 0;font-size:14px;opacity:.95}
+.uh .acts{display:flex;flex-direction:column;gap:8px}
+.uh .gb{border:2px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;border-radius:14px;padding:8px 12px;font-weight:900;font-size:13px;letter-spacing:.5px;text-transform:uppercase;min-height:44px;display:flex;gap:6px;align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.uh .gb svg{width:20px;height:20px}
+.uh .gb:active{transform:translateY(3px);box-shadow:none}
+.wk{display:inline-block;margin-top:8px;font-size:13px;font-weight:900;background:rgba(255,255,255,.2);border-radius:99px;padding:3px 10px}
+.path{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;padding:34px 0 18px}
+.node{--c:var(--blue);--s:var(--blues);position:relative;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center}
+.node .c{width:76px;height:70px;border-radius:50%;display:grid;place-items:center;background:var(--c);box-shadow:0 8px 0 var(--s);transition:transform .08s,box-shadow .08s}
+.node .c svg{width:36px;height:36px}
+.node:active .c{transform:translateY(6px);box-shadow:0 2px 0 var(--s)}
+.node.lock .c{background:var(--lock);box-shadow:0 8px 0 var(--locks)}
+.node.lock .c svg path,.node.lock .c svg rect,.node.lock .c svg circle{fill:var(--locks)}
+.node .ring{position:absolute;top:-11px;left:50%;width:100px;height:100px;margin-left:-50px;pointer-events:none}
+.node .st{display:flex;gap:1px;margin-top:12px;height:18px}
+.node .st svg{width:18px;height:18px}
+.node .lbl{position:absolute;top:22px;white-space:nowrap;font-size:14px;color:var(--soft);font-weight:800}
+.node .lbl.r{left:96px}.node .lbl.l{right:96px}
+.bub{position:absolute;bottom:calc(100% + 16px);left:50%;transform:translateX(-50%);background:var(--bg);border:2px solid var(--line);color:var(--c);font-weight:900;letter-spacing:.6px;text-transform:uppercase;font-size:15px;padding:9px 14px;border-radius:14px;white-space:nowrap;z-index:2}
+.bub::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:var(--bg);border-right:2px solid var(--line);border-bottom:2px solid var(--line);transform:translateX(-50%) rotate(45deg)}
+.troph{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--lock);box-shadow:0 7px 0 var(--locks);margin-top:8px}
+.troph svg{width:46px;height:46px}
+.troph.won{background:var(--gold);box-shadow:0 7px 0 var(--golds)}
+.pm{position:absolute;width:118px;top:120px;pointer-events:none}
+.pm.r{right:4%}.pm.l{left:4%}
+footer{grid-column:1;color:var(--soft);font-size:14px;font-weight:700;padding:30px 0 50px;border-top:2px solid var(--line);margin-top:20px}
+footer p{max-width:760px}
+/* lección */
+#ls{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;z-index:10}
+#ls.on{display:flex}
+.lt{display:flex;gap:14px;align-items:center;padding:14px max(16px,4vw);max-width:1040px;width:100%;margin:0 auto}
+.x{border:0;background:none;width:44px;height:44px;display:grid;place-items:center;color:var(--soft);flex:none}
+.x svg{width:26px;height:26px}
+.lt .pb{flex:1}
+.lt .pb i{background:var(--ok)}
+.combo{font-weight:900;color:var(--flame);display:flex;align-items:center;gap:4px;min-width:0;white-space:nowrap;font-size:15px}
+.combo svg{width:22px;height:22px}
+.lb{flex:1;overflow-y:auto;padding:18px max(16px,4vw) 30px}
+.lb>div{max-width:640px;margin:0 auto}
+.kind{color:var(--strong);font-weight:900;font-size:clamp(22px,3.2vw,28px);margin:0 0 18px;line-height:1.2}
+.q{font-weight:800;font-size:clamp(19px,2.8vw,22px);color:var(--strong);margin:0 0 18px;line-height:1.35}
+.q u{text-decoration:none;display:inline-block;min-width:70px;border-bottom:3px solid var(--blue);margin:0 4px}
+.say{display:flex;gap:12px;align-items:flex-end;margin:0 0 22px}
+.say svg{width:96px;height:104px;flex:none}
+.sb{position:relative;border:2px solid var(--line);border-radius:18px;padding:14px 16px;font-size:19px;font-weight:800;color:var(--strong);margin-bottom:30px}
+.sb::before{content:"";position:absolute;left:-9px;bottom:16px;width:14px;height:14px;background:var(--bg);border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}
+.opts{display:grid;gap:12px}
+.opt{border:2px solid var(--line);box-shadow:0 4px 0 var(--line);background:var(--bg);border-radius:16px;padding:13px 16px;text-align:left;font-size:17px;font-weight:800;min-height:56px;display:flex;align-items:center;gap:12px;color:var(--ink)}
+.opt .k{flex:none;width:30px;height:30px;border:2px solid var(--line);border-radius:9px;display:grid;place-items:center;font-size:14px;color:var(--soft)}
+.opt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.opt.sel{border-color:#84b0ff;background:light-dark(#e6efff,#17264a);box-shadow:0 4px 0 #84b0ff;color:var(--blue)}
+.opt.sel .k{border-color:#84b0ff;color:var(--blue)}
+.opt.good{border-color:var(--ok);background:var(--okbg);box-shadow:0 4px 0 var(--ok);color:var(--okink)}
+.opt.bad{border-color:var(--red);background:var(--badbg);box-shadow:0 4px 0 var(--red);color:var(--badink)}
+.opt:disabled{cursor:default}
+.inp{width:100%;font:800 18px Nunito,sans-serif;padding:14px 16px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--strong)}
+textarea.inp{min-height:200px;resize:vertical;font-weight:700;line-height:1.5}
+.ans{min-height:64px;border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;padding:8px 0;margin-bottom:6px;background:repeating-linear-gradient(transparent 0 62px,var(--line) 62px 64px)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+.w{border:2px solid var(--line);box-shadow:0 3px 0 var(--line);background:var(--bg);border-radius:13px;padding:8px 13px;font-weight:800;font-size:17px;min-height:46px;color:var(--strong)}
+.w:active{transform:translateY(3px);box-shadow:none}
+.w.used{background:var(--lock);color:transparent;box-shadow:none;border-color:var(--lock)}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.mgrid .opt{justify-content:center;text-align:center}
+.text{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 18px;font-size:17px;font-weight:700;white-space:pre-line;color:var(--strong)}
+.play{display:flex;gap:14px;align-items:center;margin:0 0 18px}
+.spk{--c:var(--blue);--s:var(--blues);width:110px;height:110px;border:0;border-radius:24px;background:var(--c);box-shadow:0 6px 0 var(--s);color:#fff;display:grid;place-items:center}
+.spk svg{width:56px;height:56px}
+.spk.sm{width:72px;height:72px;border-radius:18px}.spk.sm svg{width:36px;height:36px}
+.spk:active{transform:translateY(5px);box-shadow:0 1px 0 var(--s)}
+.note{color:var(--soft);font-size:15px;margin:8px 0}
+.task{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 14px;color:var(--strong)}
+.task ol{margin:8px 0 0;padding-left:22px}
+.task li{margin:6px 0}
+.task li .spk{display:inline-grid;vertical-align:middle;margin-left:6px;width:44px;height:44px;border-radius:12px;box-shadow:0 3px 0 var(--s)}
+.task li .spk svg{width:22px;height:22px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:14px 0}
+.fb{border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:16px}
+.fb h3{font-size:20px;margin:0 0 8px}
+.fb ul{margin:6px 0;padding-left:20px}
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0}
+.scores div{background:var(--card);border-radius:12px;padding:8px 10px;font-size:14px}
+.scores b{display:block;font-size:24px;font-weight:900;color:var(--blue)}
+.lf{border-top:2px solid var(--line);padding:18px max(16px,4vw) calc(18px + env(safe-area-inset-bottom,0px));transition:background .2s}
+.lf .in{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center}
+.lf.good{background:var(--okbg);border-color:transparent}
+.lf.bad{background:var(--badbg);border-color:transparent}
+.fi{width:0;height:64px;overflow:hidden;transition:width .2s}
+.lf.good .fi,.lf.bad .fi{width:64px}
+.fi span{width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.fi svg{width:38px;height:38px}
+#lmsg h3{font-size:24px}
+.lf.good #lmsg h3{color:var(--okink)}.lf.bad #lmsg h3{color:var(--badink)}
+#lmsg p{margin:4px 0 0;font-size:16px;color:var(--strong)}
+.lf.good #lmsg p{color:var(--okink)}.lf.bad #lmsg p{color:var(--badink)}
+.lf .go{min-width:150px}
+/* final */
+.end{text-align:center;padding-top:10px;position:relative}
+.end .hero{position:relative;width:260px;height:230px;margin:0 auto}
+.end .rays{position:absolute;inset:-40px;border-radius:50%;background:repeating-conic-gradient(rgba(255,195,31,.35) 0 10deg,transparent 10deg 20deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);opacity:0}
+.end .glow{position:absolute;inset:10px;border-radius:50%;background:radial-gradient(circle,rgba(255,195,31,.45),transparent 65%);opacity:0}
+.end.t2 .glow{opacity:1}
+.end.t3 .rays{opacity:1}.end.t3 .glow{opacity:1}
+.end .hero svg.m{position:absolute;left:50%;bottom:0;width:150px;height:162px;margin-left:-75px}
+.end .stars3{display:flex;justify-content:center;gap:6px;margin:6px 0 4px;height:76px;align-items:flex-end}
+.end .stars3 svg{width:60px;height:60px}
+.end .stars3 .mid svg{width:76px;height:76px}
+.end h2{font-size:clamp(30px,5vw,42px);margin:8px 0 6px}
+.end.t2 h2{color:var(--blue)}
+.end.t3 h2{color:var(--golds);font-size:clamp(36px,6vw,54px)}
+.end p.msg{color:var(--soft);margin:0 auto;max-width:420px}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:22px 0 10px}
+.sc{border:2px solid var(--c);border-radius:16px;overflow:hidden;min-width:116px;background:var(--c)}
+.sc small{display:block;color:#fff;font-weight:900;font-size:12px;letter-spacing:.6px;text-transform:uppercase;padding:4px 8px}
+.sc div{background:var(--bg);border-radius:13px 13px 14px 14px;padding:10px 8px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:22px;font-weight:900;color:var(--c)}
+.sc svg{width:24px;height:24px}
+/* diálogos */
+.dlg{position:fixed;inset:0;background:rgba(12,16,26,.6);display:none;place-items:center;padding:16px;z-index:20}
+.dlg.on{display:grid}
+.dlg>div{background:var(--bg);border-radius:22px;padding:22px;max-width:460px;width:100%;max-height:90vh;overflow:auto;text-align:center}
+.dlg>div svg.m{width:110px;height:118px;margin:0 auto 6px}
+.dlg h2{font-size:26px;margin-bottom:8px}
+.dlg .acts{display:grid;gap:10px;margin-top:16px}
+.plist{display:grid;gap:10px;margin:14px 0}
+.plist button{border:2px solid var(--line);box-shadow:0 4px 0 var(--line);border-radius:16px;background:var(--bg);padding:12px 14px;text-align:left;font-weight:900;font-size:17px;min-height:56px;display:flex;align-items:center;gap:12px;color:var(--strong)}
+.plist button i{font-style:normal;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;flex:none}
+.plist button small{margin-left:auto;color:var(--soft)}
+.gl{text-align:left;margin:10px 0 0;padding-left:20px}
+.gl li{margin:8px 0}
+.lvtag{white-space:nowrap;margin-top:12px;background:var(--gold);color:#3b2b00;font-weight:900;border-radius:10px;padding:2px 12px;box-shadow:0 3px 0 var(--golds)}
+.uh.gold,.uh.gold h2{color:#3b2b00}.uh.gold .gb{color:#3b2b00;border-color:rgba(0,0,0,.2);background:rgba(255,255,255,.35)}.uh.gold .wk{background:rgba(255,255,255,.4)}
+.lvl{white-space:nowrap;display:inline-grid;place-items:center;min-width:130px;height:110px;padding:0 18px;border-radius:28px;background:var(--gold);box-shadow:0 7px 0 var(--golds);color:#3b2b00;font-size:52px;font-weight:900;margin:4px auto 6px}
+.bands{max-width:440px;margin:18px auto;display:grid;gap:10px;text-align:left}
+.bands div{display:grid;grid-template-columns:40px minmax(0,1fr) 52px;gap:10px;align-items:center;font-weight:900;color:var(--strong)}
+.bands .pb i{background:var(--blue)}
+.rec{max-width:540px;margin:14px auto;text-align:left;border:2px solid var(--line);border-radius:16px;padding:14px 16px;color:var(--strong)}
+.rec p{margin:6px 0;color:var(--ink)}
+.hrs{display:inline-flex;gap:8px;align-items:center;background:var(--okbg);color:var(--okink);border-radius:99px;padding:6px 14px;font-weight:900}
+.lvbig{flex:none;white-space:nowrap;font-size:44px;font-weight:900;color:var(--golds);line-height:1}
+.chip.cs{color:var(--soft);font-size:14px}.chip.cs svg{width:28px;height:28px}
+@media(max-width:620px){.cst{display:none}}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+#clp{min-height:190px;font-size:14px;font-weight:600;text-align:left;margin-top:8px}
+#acct{display:grid;gap:8px;margin:6px 0}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+@media (max-width:960px){.layout{grid-template-columns:minmax(0,1fr);gap:0}.side{position:static;grid-template-columns:repeat(2,minmax(0,1fr));order:-1;padding:16px 0 0}.side .card.cd,.side .card.st{display:none}}
+@media (max-width:620px){.side{grid-template-columns:minmax(0,1fr)}.side .card.wkc{display:none}.brand b{display:none}.pm{display:none}.node .lbl{display:none}.lf .in{grid-template-columns:auto minmax(0,1fr)}.lf .go{grid-column:1/-1;width:100%}.fi{height:48px}.lf.good .fi,.lf.bad .fi{width:48px}.fi span{width:48px;height:48px}.fi svg{width:28px;height:28px}.say svg{width:72px;height:78px}.uh{grid-template-columns:minmax(0,1fr)}.uh .acts{flex-direction:row;flex-wrap:wrap}}
+/* animaciones */
+@media (prefers-reduced-motion:no-preference){
+.bub{animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateX(-50%) translateY(-6px)}}
+.steam{animation:steam 2.4s ease-in-out infinite}
+@keyframes steam{0%,100%{transform:translateY(0);opacity:.9}50%{transform:translateY(-4px);opacity:.5}}
+.pm svg,.say svg{animation:idle 3s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes idle{50%{transform:scaleY(.97) translateY(1px)}}
+.lf.good #lmsg,.lf.bad #lmsg{animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(14px);opacity:0}}
+.combo.pop{animation:cpop .4s}
+@keyframes cpop{40%{transform:scale(1.35)}}
+.end .stars3 .on{animation:pop .55s cubic-bezier(.2,1.6,.4,1) both}
+.end .stars3 .off{animation:fade .4s both}
+@keyframes pop{0%{transform:scale(0) rotate(-40deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes fade{from{opacity:0;transform:scale(.6)}}
+.end h2{animation:pop .5s .2s cubic-bezier(.2,1.6,.4,1) both}
+.end.t1 svg.m{animation:nod 1s .3s ease-in-out 2}
+@keyframes nod{50%{transform:translateY(-8px)}}
+.end.t2 svg.m{animation:jump .6s .4s cubic-bezier(.3,1.5,.5,1) 3}
+@keyframes jump{40%{transform:translateY(-34px) scale(1.04,.96)}}
+.end.t3 svg.m{animation:dance .7s .3s ease-in-out infinite}
+@keyframes dance{25%{transform:translateY(-18px) rotate(-9deg)}75%{transform:translateY(-18px) rotate(9deg)}}
+.end.t3 .rays{animation:spin 9s linear infinite,fade 1s both}
+@keyframes spin{to{transform:rotate(360deg)}}
+.end.t2 .glow,.end.t3 .glow{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.end.t3{animation:shake .45s .15s}
+@keyframes shake{20%{transform:translate(-6px,2px)}40%{transform:translate(6px,-2px)}60%{transform:translate(-4px,1px)}80%{transform:translate(3px,0)}}
+.sc{animation:pop .45s cubic-bezier(.2,1.6,.4,1) both}
+.flash{position:fixed;inset:0;background:radial-gradient(circle at 50% 35%,rgba(255,214,90,.75),transparent 60%);pointer-events:none;z-index:29;animation:flash 1.2s ease-out forwards}
+@keyframes flash{from{opacity:1}to{opacity:0}}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="brand" id="brand"><b>Camino al B1</b></div>
+  <button class="chip fl" type="button" id="cst" aria-label="Racha"></button>
+  <button class="chip xp" type="button" id="cxp" aria-label="Puntos"></button>
+  <button class="chip cs" type="button" id="cs" aria-label="Sincronización"></button>
+  <button class="avatar" id="who" type="button" aria-label="Cambiar perfil">?</button>
+</div></header>
+<main class="layout">
+  <div id="units"></div>
+  <aside class="side">
+    <div class="card" id="lvlc" hidden></div>
+    <div class="card"><h3>Meta diaria</h3><div class="goalrow" id="goal"></div></div>
+    <div class="card wkc"><h3>Tu semana</h3><div class="week" id="week"></div></div>
+    <div class="card cd"><h3>Cuenta regresiva</h3><div class="big" id="days"></div><p>días para el B1 Preliminary · sábado 6 de marzo de 2027 (confirmalo con tu centro)</p></div>
+    <div class="card st"><h3>Ajustes</h3>
+      <label class="tg">Sonidos<input type="checkbox" id="snd"></label>
+      <label class="tg">Desbloquear todas las lecciones<input type="checkbox" id="free"></label>
+      <div id="acct"></div>
+      <p class="sync" id="sync">Progreso guardado en este dispositivo</p></div>
+  </aside>
+  <footer>
+    <p>Cada lección dura de 10 a 15 minutos. El plan es una lección o dos por día, más los exámenes oficiales de muestra de cambridgeenglish.org para practicar con tiempo.</p>
+    <p>Los ejercicios siguen el formato del B1 Preliminary pero no son preguntas oficiales de Cambridge. Para corregir Writing y Speaking, el botón "Corregir con Claude" copia tu texto con la consigna y los criterios del examen, listo para pegar en un chat con Claude.</p>
+  </footer>
+</main>
+
+<section id="ls" aria-live="polite">
+  <div class="lt"><button class="x" id="close" type="button" aria-label="Salir de la lección"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+    <div class="pb"><i id="lprog" style="width:0"></i></div><span class="combo" id="combo"></span></div>
+  <div class="lb" id="lb"><div id="lc"></div></div>
+  <div class="lf" id="lf"><div class="in"><div class="fi" id="fi"></div><div id="lmsg"></div><button class="btn go" id="go" type="button" disabled>Comprobar</button></div></div>
+</section>
+
+<div class="dlg" id="dlg"><div>
+  <div id="dm"></div>
+  <h2>¿Quién estudia?</h2>
+  <p class="note">Cada persona tiene su propio progreso. Si estudian en la misma compu, creen un perfil cada uno.</p>
+  <div class="plist" id="plist"></div>
+  <div class="row"><input class="inp" id="pname" maxlength="24" placeholder="Tu nombre" autocomplete="off" style="flex:1"><button class="btn" id="padd" type="button">Agregar</button></div>
+</div></div>
+<div class="dlg" id="quit"><div>
+  <div id="qm"></div>
+  <h2>¡Esperá, no te vayas!</h2>
+  <p class="note">Si salís ahora, vas a perder el progreso de esta lección.</p>
+  <div class="acts"><button class="btn" id="qstay" type="button">Seguir aprendiendo</button><button class="btn ghost" id="qgo" type="button" style="color:var(--red)">Salir</button></div>
+</div></div>
+<div class="dlg" id="guide"><div>
+  <div id="gm"></div>
+  <h2 id="gt">Guía</h2>
+  <ul class="gl" id="gl"></ul>
+  <div class="acts"><button class="btn" id="gclose" type="button">Entendido</button></div>
+</div></div>
+<div class="dlg" id="cl"><div>
+  <div id="clm"></div>
+  <h2 id="clt"></h2>
+  <p class="note" id="cln"></p>
+  <textarea class="inp" id="clp" readonly></textarea>
+  <div class="acts"><button class="btn" id="clc" type="button">Copiar</button><a class="btn ghost" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir Claude</a><button class="btn ghost" id="clx" type="button" style="color:var(--soft)">Cerrar</button></div>
+</div></div>
+<canvas id="fx"></canvas>
+<script src="firebase-config.js"></script>
+<script type="module" src="firebase.js"></script>
+
+<script>
+{
+const NAMES=['Gramática','Gramática 2','Vocabulario','Reading y Listening','Writing','Speaking'];
+const LETTERS=['G','G','V','R','W','S'];
+const U=[
+{n:'Rutinas y vida diaria',g:'Present simple y present continuous',L:[
+['mc|She usually ___ to work by bus.|*goes;is going;go|Rutina (usually) → present simple. Con he/she/it se agrega -s.',
+'mc|Look! It ___ outside.|rains;*is raining;rain|"Look!" indica algo que pasa ahora → present continuous.',
+"ty|My brother ___ (not like) coffee.|doesn't like|Negativo del present simple con he/she/it: doesn't + verbo base.",
+'mc|What ___ you doing at the moment?|do;*are;does|"At the moment" → present continuous: are you doing.',
+"ty|We ___ (study) English this month for the exam.|are studying|Situación temporal (this month) → present continuous.",
+'mc|I ___ what you mean.|am understanding;*understand;understands|"Understand" es un verbo de estado: no se usa en continuo.',
+'or|¿Con qué frecuencia vas al gimnasio?|How often do you go to the gym|"How often" + do/does + sujeto + verbo.',
+'mc|Water ___ at 100 degrees.|is boiling;*boils;boil|Verdades generales → present simple.'],
+['mc|Which sentence is correct?|I go always to the cinema on Fridays.;*I always go to the cinema on Fridays.;Always I go to the cinema on Fridays.|Los adverbios de frecuencia van antes del verbo principal.',
+'mc|She is ___ late for class.|*never;ever;sometime|Con "be", el adverbio va después: She is never late.',
+'ty|This soup ___ (taste) delicious!|tastes|"Taste" como estado (tiene gusto a) va en present simple.',
+'mc|I ___ a new phone. Do you like it?|am having;*have;has|"Have" = tener/poseer es un verbo de estado.',
+'ty|Shh! The baby ___ (sleep).|is sleeping/\'s sleeping|Algo que pasa en este momento → present continuous.',
+"or|Normalmente no desayuno los domingos.|I don't usually have breakfast on Sundays/On Sundays I don't usually have breakfast|\"Have breakfast\" = desayunar.",
+'mc|How often do you check your phone?|*About ten times a day.;Since two hours.;In the morning ago.|Para frecuencia: "times a day/week".',
+'ty|They ___ (live) with their parents until they find a flat.|are living/\'re living|Situación temporal → present continuous.'],
+['ma|get up=levantarse;commute=viajar al trabajo;do the housework=hacer las tareas de la casa;have a nap=dormir la siesta',
+'mc|I\'m so tired. I need to ___ a break.|do;*take;make|Colocación: take a break.',
+'mc|Can you ___ the dishes, please?|make;*do;take|Do the dishes = lavar los platos.',
+'ty|The opposite of "early" is ___.|late',
+'mc|I work from home, so I don\'t have to ___ every day.|*commute;travel up;go away|Commute = viajar entre la casa y el trabajo.',
+'ma|neighbour=vecino;flatmate=compañero de departamento;timetable=horario;spare time=tiempo libre',
+'mc|She ___ her bed every morning.|does;*makes;takes|Make the bed = tender la cama.',
+'ty|At night I ___ my teeth before going to bed.|brush|Brush your teeth = cepillarse los dientes.'],
+[{t:'rd',text:"Hi Marta,\nI'm writing from my new flat in Bristol! I'm really enjoying life here, although it's quite different from home. I usually get up at seven and cycle to the university, which takes about twenty minutes. At the moment I'm doing a course in graphic design, and I'm also working part-time in a café on Saturdays. The people are friendly, but the weather isn't great – it rains almost every day!\nWrite soon,\nLucía",qs:[
+'mc|How does Lucía get to university?|By bus.;*By bike.;On foot.',
+'mc|What is Lucía doing at the moment?|*A design course.;A cooking course.;Full-time work in a café.',
+"mc|What does Lucía say about Bristol?|She doesn't like the people.;*The weather is often bad.;It's very similar to home."]},
+"li|I usually have lunch at half past one, but today I'm meeting a friend at two.|What time is the speaker having lunch today?|At half past one.;*At two.;At twelve.",
+"li|Sorry, I can't come on Thursday. I play football every Thursday evening. What about Friday?|Why can't the speaker come on Thursday?|He's working.;*He has football.;He's ill.",
+'di|She works in a hospital and she starts at eight.'],
+[{t:'wr',kind:'Email (Part 1)',task:'Your English friend Sam wrote to you: "Tell me about your typical week now. What do you do on weekdays? What about weekends? Is there anything you\'d like to change?" Write an email to Sam. Answer all the questions.',model:"Hi Sam,\nThanks for your email! My weeks are quite busy at the moment. From Monday to Friday I get up at seven and go to university, and in the afternoons I usually study at the library. On Tuesdays and Thursdays I also go to the gym with a friend.\nAt weekends I relax more. I visit my family on Saturdays, and on Sundays we often watch films at home.\nIf I could change something, I'd like to have more free time to read and travel. What about you? What's your week like?\nLove,\nAna"}],
+[{t:'sp',part:'Part 1 – Entrevista',intro:'El examinador te hace preguntas sobre vos. Respondé cada una con 2 o 3 oraciones: respuesta, razón y un ejemplo.',qs:["What's your name? Where do you live?","Do you work or are you a student?","What do you usually do in your free time?","Tell us about your daily routine."],tips:'Evitá responder solo "yes" o "no". Usá present simple para rutinas y present continuous para lo que hacés estos días.'}]
+]},
+{n:'Viajes y vacaciones',g:'Past simple, past continuous y used to',L:[
+['mc|Last summer we ___ to Brazil.|go;*went;have gone|"Last summer" es un momento terminado → past simple.',
+"ty|I ___ (not see) the film yesterday.|didn't see|Negativo del past simple: didn't + verbo base.",
+'mc|While I ___ dinner, the phone rang.|cooked;*was cooking;am cooking|Acción en progreso interrumpida → past continuous.',
+'mc|What ___ you do last weekend?|*did;were;have|Pregunta en past simple: did + sujeto + verbo base.',
+'ty|She ___ (buy) a new suitcase before the trip.|bought|Verbo irregular: buy → bought.',
+'mc|It ___ when we left the hotel.|*was raining;rained;is raining|Escena de fondo → past continuous.',
+'or|¿Dónde te quedaste en Roma?|Where did you stay in Rome',
+'ty|We ___ (catch) the last train home.|caught|Irregular: catch → caught.'],
+['mc|I ___ live in Rosario, but now I live in Buenos Aires.|*used to;use to;was used to|"Used to" = hábito o estado del pasado que ya no existe.',
+'mc|Did you ___ play with dolls when you were a child?|used to;*use to;using to|En preguntas y negativos: did ... use to (sin la d).',
+"ty|When I was a kid, I ___ (not / use to) like vegetables.|didn't use to|Negativo: didn't use to + verbo.",
+'mc|We were walking in the park when we ___ an old friend.|were meeting;*met;meet|La acción corta que interrumpe va en past simple.',
+'ma|fly=flew;take=took;leave=left;spend=spent',
+'ty|They ___ (spend) two weeks in Spain.|spent',
+'mc|What were you doing at 9 pm last night? — I ___ TV.|watched;*was watching;watch|Acción en progreso en un momento del pasado.',
+'or|Solía ir a la playa todos los veranos.|I used to go to the beach every summer/Every summer I used to go to the beach'],
+['ma|luggage=equipaje;departure=salida;sightseeing=hacer turismo;souvenir=recuerdo',
+'mc|We ___ a room at a small hotel near the beach.|*booked;reserved for;paid on|Book a room = reservar una habitación.',
+'mc|The flight was ___ because of the storm.|*delayed;late on;slowed|Delayed = demorado.',
+'ty|You need a ___ to travel to another country. (p...)|passport',
+'mc|Let\'s ___ a taxi to the airport.|*take;make;do|Take a taxi / a bus / a train.',
+'ma|check in=registrarse;set off=salir de viaje;get on=subirse;look around=recorrer',
+'mc|I always get ___ when I travel by boat.|*seasick;sickness;sea ill|Seasick = mareado (en barco).',
+'ty|A ___ ticket takes you there and back. (r...)|return|Return ticket = pasaje de ida y vuelta.'],
+[{t:'rd',text:"Last July, Tom and his sister decided to travel around Scotland by train. On the first day, while they were waiting at the station in Edinburgh, they discovered that their train was cancelled. Instead of getting angry, they went to a café and met a local guide who told them about a small village by a lake. They changed their plans and spent three days there.\n'It was the best part of the trip,' Tom said. 'We used to plan every detail of our holidays, but now we prefer to see what happens.'",qs:[
+'mc|What happened at the station in Edinburgh?|*Their train was cancelled.;They lost their tickets.;They missed the train.',
+'mc|Who gave them the idea to visit the village?|A train driver.;*A local guide.;A hotel receptionist.',
+"mc|How have Tom and his sister changed?|They plan every detail now.;*They are more flexible now.;They don't travel by train now."]},
+'li|We were going to fly, but the tickets were too expensive, so in the end we went by coach.|How did they travel?|By plane.;By train.;*By coach.',
+'li|The hotel was lovely, but it was far from the centre, so we spent a lot of money on taxis.|What was the problem with the hotel?|It was dirty.;*Its location.;The staff.',
+'di|We stayed in a small hotel near the beach.'],
+[{t:'wr',kind:'Story (Part 2)',task:'Your English teacher has asked you to write a story. Your story must begin with this sentence: "When I opened the door of the hotel room, I couldn\'t believe my eyes." Write your story.',model:"When I opened the door of the hotel room, I couldn't believe my eyes. There was a huge bunch of flowers on the bed and a card with my name on it. I didn't know anyone in the city, so I was confused. I went downstairs to ask at reception. The receptionist smiled and pointed behind me. My best friend, who I hadn't seen for three years, was standing there! She was living in the same city and wanted to surprise me. We spent the whole evening talking and laughing. It was the best surprise of my life."}],
+[{t:'sp',part:'Part 2 – Describir una foto',intro:'En el examen te dan una foto a color y hablás solo/a durante 1 minuto. Acá te describimos la escena: imaginala y describila en inglés.',scene:'Una familia en el andén de una estación de tren. El papá mira el celular, la mamá tiene dos valijas grandes y una nena está sentada sobre una mochila comiendo un helado. Atrás hay un tablero con horarios y mucha gente.',qs:['Describe the photo. Talk about the people, what they are doing, the place and how they might feel.'],tips:'Frases útiles: "In this picture I can see…", "On the left / on the right…", "In the background…", "It looks like…", "They might be…". Usá present continuous: "The girl is eating an ice cream". Si no sabés una palabra, explicala: "a thing you use to carry clothes".'}]
+]},
+{n:'Experiencias',g:'Present perfect (ever, never, just, already, yet, for, since)',L:[
+['mc|___ you ever been to Europe?|Did;*Have;Were|Experiencias de vida → present perfect: Have you ever been…?',
+"ty|I ___ (never / eat) sushi.|have never eaten/'ve never eaten|have + never + participio.",
+'mc|She has lived here ___ 2019.|for;*since;from|Since + el momento en que empezó.',
+'mc|We have known each other ___ ten years.|*for;since;during|For + período de tiempo.',
+"ty|They ___ (just / arrive).|have just arrived/'ve just arrived|Just = recién.",
+'mc|Have you finished your homework ___?|already;*yet;just|"Yet" va en preguntas y negativos, al final.',
+"mc|I've ___ done the shopping, so we can cook now.|yet;*already;ever|\"Already\" = ya.",
+'or|Nunca estuve en Londres.|I have never been to London'],
+["mc|I ___ my keys. I can't find them anywhere!|lost;*have lost;was losing|Resultado en el presente (no las encuentro ahora) → present perfect.",
+'mc|I ___ my keys yesterday, but I found them in my bag.|have lost;*lost;have been losing|"Yesterday" → past simple.',
+'ty|How long have you ___ (know) Pablo?|known|Participio irregular: know → known.',
+'mc|When ___ you start learning English?|have;*did;has|"When" pregunta por un momento → past simple.',
+"ty|She ___ (be) to Chile three times.|has been/'s been|Experiencia con cantidad de veces → present perfect.",
+"mc|Ana isn't here. She has ___ to the bank.|been;*gone;go|\"Gone\" = fue y todavía no volvió; \"been\" = fue y ya volvió.",
+'ty|I ___ (see) that film last week.|saw|"Last week" → past simple.',
+'or|¿Alguna vez probaste comida india?|Have you ever tried Indian food'],
+['mc|The film was really ___. I almost fell asleep.|bored;*boring;bore|-ing describe la cosa; -ed describe cómo se siente la persona.',
+'mc|I was ___ when I heard the news.|surprising;*surprised;surprise|La persona siente → -ed.',
+'ma|scary=que da miedo;exciting=emocionante;relaxing=relajante;disappointing=decepcionante',
+"ty|I'm very ___ (interest) in photography.|interested",
+'mc|Have you ever ___ a horse?|driven;*ridden;rode|Ride a horse / a bike. Participio: ridden.',
+'ma|go skydiving=hacer paracaidismo;win a prize=ganar un premio;break a bone=fracturarse un hueso;meet someone famous=conocer a alguien famoso',
+"mc|It was an ___ experience. I'll never forget it.|*amazing;amazed;amaze",
+'ty|The opposite of "safe" is ___.|dangerous'],
+[{t:'rd',text:"Things I've never done – until now!\nI've always been afraid of water, so I've never learned to swim properly. Last month, at 32, I finally signed up for lessons at my local pool. The first class was terrible – I was so nervous that I didn't want to get in! But the teacher was very patient. I've had six lessons so far and I can already swim one length. My next goal? I haven't decided yet, but my friends want me to try surfing!",qs:[
+"mc|Why didn't the writer learn to swim before?|*She was afraid of water.;She didn't have time.;There wasn't a pool nearby.",
+'mc|How did she feel at the first class?|Bored.;*Nervous.;Excited.',
+"mc|What does she say about her next goal?|She's going to try surfing.;*She hasn't chosen it yet.;She wants to swim in the sea."]},
+"li|I've been to Italy twice, but I've never visited Rome. Maybe next year!|Which is true?|*He has never been to Rome.;He has been to Rome twice.;He lives in Italy.",
+"li|Have you seen my glasses? I've looked everywhere. — Have you checked the kitchen? You were reading there this morning.|Where are the glasses probably?|*In the kitchen.;In the bedroom.;In the car.",
+'di|I have never been to a concert in another country.'],
+[{t:'wr',kind:'Article (Part 2)',task:'You see this notice on an English-language website: "Articles wanted! The best experience of my life. What happened? Why was it so special? Would you like to do it again?" Write your article.',model:"The best experience of my life\nTwo years ago I went to the north of Argentina with my best friends. We travelled by bus for twenty hours, but it was worth it! The mountains were full of colours and the food was delicious.\nThe most special moment was when we watched the sunrise from a hill. Nobody spoke – we just looked at the sky. I have never felt so peaceful.\nWould I do it again? Definitely! Next time I'd like to stay longer and visit more small villages."}],
+[{t:'sp',part:'Part 3 – Tarea en pareja',intro:'En el examen hablás con otro candidato unos 2–3 minutos para tomar una decisión juntos. Practicalo con tu compañero/a, o hacé las dos partes vos.',scene:'Un amigo extranjero viene a visitar tu país por una semana. Opciones: visitar un parque nacional, probar comida típica, ir a un partido de fútbol, visitar museos, ir a un festival de música.',qs:['Talk together about the different activities your friend could do, and say which would be the most interesting.'],tips:'Frases útiles: "What do you think about…?", "That\'s a good idea, but…", "I agree / I\'m not sure", "Shall we choose…?". Lo importante es conversar y preguntarle al otro, no solo dar tu opinión.'}]
+]},
+{n:'Planes y futuro',g:'Will, going to, present continuous para planes, might',L:[
+['mc|Look at those clouds! It ___ rain.|will;*is going to;rains|Predicción con evidencia → going to.',
+"mc|I'm tired. — Sit down. I ___ make you a coffee.|*'ll;'m going to;make|Decisión en el momento → will.",
+'mc|We ___ dinner with my parents tonight. We booked a table.|will have;*are having;have|Plan fijo (con hora o lugar) → present continuous.',
+"ty|I think robots ___ (do) most jobs in the future.|will do/'ll do|Predicción u opinión → will.",
+'mc|The train ___ at 8.15 tomorrow.|is leave;*leaves;will be leave|Horarios → present simple.',
+"ty|She ___ (study) medicine next year. She's already decided.|is going to study/'s going to study|Intención ya decidida → going to.",
+"mc|I'm not sure. I ___ go to the party.|will;*might;am|\"Might\" = posibilidad.",
+'or|¿Qué vas a hacer este fin de semana?|What are you going to do this weekend'],
+["mc|Don't worry, I ___ tell anyone.|*won't;don't;am not going|Promesa → won't.",
+'ty|What time does the film ___ (start)?|start|Después de does va el verbo base.',
+"mc|It's hot in here. ___ I open the window?|*Shall;Will;Am|\"Shall I…?\" para ofrecer algo.",
+"ty|We ___ (meet) Laura at the station at 6. It's arranged.|are meeting/'re meeting|Plan acordado → present continuous.",
+'mc|In 2050, people ___ live on Mars.|are;*may;going|"May" = posibilidad.',
+"ty|I promise I ___ (call) you when I arrive.|will call/'ll call|Promesa → will.",
+"mc|When I ___ home, I'll send you a message.|will get;*get;am getting|Después de \"when\" con sentido de futuro → present simple.",
+'or|Creo que va a llover mañana.|I think it will rain tomorrow/I think it is going to rain tomorrow'],
+['ma|sunny=soleado;cloudy=nublado;foggy=con niebla;windy=ventoso',
+"mc|There's going to be a ___ tonight, with thunder and lightning.|*storm;shower;breeze|Storm = tormenta.",
+"mc|I'm looking forward ___ you.|to see;*to seeing;seeing|\"Look forward to\" + -ing.",
+"ty|The temperature is below zero. It's ___ (f...).|freezing",
+'ma|make plans=hacer planes;cancel=cancelar;put off=posponer;turn up=aparecer',
+"mc|Let's ___ a picnic if the weather is nice.|make;*have;do|Have a picnic.",
+'ty|Take an ___. It might rain later.|umbrella',
+"mc|I can't come on Saturday. I'm ___ to my cousin's wedding.|*going;go;goes|Plan → present continuous: I'm going to my cousin's wedding."],
+[{t:'rd',text:"Summer Activity Club – Registration open!\nThis year the club is moving to the new sports centre on Park Road. Activities start on Monday 7 July and finish on Friday 1 August. Children aged 8–14 can choose from swimming, tennis and drama. New this year: a cooking class on Wednesday afternoons!\nPlaces are limited, so book online before 20 June. Parents who book for two children will get a 10% discount.",qs:[
+"mc|What is different about the club this year?|*It's in a new place.;It's only for teenagers.;It starts in August.",
+'mc|What happens on Wednesday afternoons?|Swimming.;Drama.;*Cooking.',
+'mc|How can parents pay less?|By booking before 20 June.;*By booking for two children.;By choosing only one activity.']},
+"li|I'm meeting Sara at the cinema at seven, so I'll eat something quickly before I go.|What is the speaker doing at seven?|Having dinner.;*Meeting a friend.;Working.",
+"li|The forecast says it'll be cloudy in the morning, but it should be sunny by the afternoon.|What will the weather be like in the afternoon?|Cloudy.;Rainy.;*Sunny.",
+"di|I'm going to visit my grandparents next weekend."],
+[{t:'wr',kind:'Email (Part 1)',task:'Your English friend Alex writes: "I\'m coming to visit you next month! What\'s the weather usually like then? What are we going to do? What should I bring?" Write your reply to Alex. Answer all the questions.',model:"Hi Alex,\nI'm so happy you're coming! Next month it's usually hot and sunny, but it sometimes rains in the afternoon.\nI've got lots of plans. On the first day we're going to walk around the city centre and try some local food. At the weekend we're visiting a national park with waterfalls – you'll love it!\nYou should bring light clothes, a swimsuit and comfortable shoes. Don't forget a raincoat and some sun cream!\nSee you soon,\nLucas"}],
+[{t:'sp',part:'Part 4 – Conversación',intro:'Después de la Part 3, el examinador hace preguntas más generales sobre el mismo tema. Contestá con tu opinión y un ejemplo.',qs:['Do you prefer making plans or being spontaneous? Why?','What do young people in your country like to do at weekends?','Is it important to have plans for the future?','Would you prefer to live in the city or in the countryside in the future?'],tips:'Estructura simple: opinión ("I think…", "In my opinion…") + razón ("because…") + ejemplo ("For example…"). Podés preguntarle al compañero: "What about you?"'}]
+]},
+{n:'Lugares y compras',g:'Comparativos, superlativos, too / enough y cuantificadores',L:[
+['mc|This shop is ___ than the one near my house.|more cheap;*cheaper;cheapest|Adjetivos cortos: -er.',
+"mc|It's the ___ restaurant in town.|*best;better;most good|good → better → the best.",
+'ty|My new flat is ___ (big) than my old one.|bigger|Se duplica la consonante: big → bigger.',
+'mc|This dress is ___ expensive than that one.|very;*more;most|Adjetivos largos: more + adjetivo.',
+'ty|Today is the ___ (hot) day of the year.|hottest',
+"mc|My city isn't ___ big as Buenos Aires.|*as;than;more|as + adjetivo + as.",
+'ty|The weather today is ___ (bad) than yesterday.|worse|bad → worse → the worst.',
+'or|Esta es la ciudad más linda que visité.|This is the most beautiful city I have visited'],
+["mc|I can't buy it. It's ___ expensive.|*too;enough;very much|Too + adjetivo = demasiado.",
+"mc|This bag isn't big ___ for all my things.|too;*enough;so|Adjetivo + enough = suficientemente.",
+"ty|There aren't ___ chairs for everyone. (suficientes)|enough",
+'mc|How ___ does this jacket cost?|many;*much;long|How much para preguntar precios.',
+"mc|There are very ___ people in the shop today. It's quiet.|*few;little;lot|Few + sustantivo contable en plural = pocos.",
+"ty|I'd like ___ water, please. (un poco de)|some",
+'mc|Are there ___ good cafés near here?|some;*any;much|"Any" en preguntas y negativos.',
+'mc|The more you practise, the ___ you get.|good;*better;best|The + comparativo…, the + comparativo.'],
+['ma|receipt=ticket;refund=reembolso;bargain=ganga;discount=descuento',
+'mc|Can I ___ these shoes on, please?|take;*try;put|Try on = probarse.',
+"mc|These jeans don't ___ me. They're too small.|suit;*fit;match|Fit = ser del talle correcto.",
+"ty|You buy medicine at a ___ (ph...).|pharmacy/chemist's/chemist",
+'ma|crowded=lleno de gente;noisy=ruidoso;peaceful=tranquilo;polluted=contaminado',
+'mc|I paid ___ cash.|by;*in;with|Pay in cash / pay by card.',
+'ty|In a supermarket, you pay at the ___ (ch...).|checkout',
+"mc|Excuse me, where's the ___ room? I'd like to try this on.|*changing;dressing up;fitting up|Changing room = probador."],
+[{t:'rd',text:"Green Market – 4 stars\nI visited the new Green Market last Saturday. It's bigger than the old market and it's much easier to park there. The fruit and vegetables are fresher than in the supermarket, but some things are more expensive. The best part is the food area, where you can try dishes from different countries. The only problem: it gets too crowded after 11 am, so go early!",qs:[
+"mc|What does the writer say about parking?|*It's easier than at the old market.;It's expensive.;There's no parking.",
+'mc|What is the best thing about the market, according to the writer?|The prices.;*The food area.;The opening hours.',
+'mc|What advice does the writer give?|Go after 11.;*Go early.;Go on weekdays.']},
+"li|The blue jacket is nicer, but the black one is cheaper and it's warmer, so I'll take the black one.|Which jacket does the speaker buy?|The blue one.;*The black one.;Neither.",
+"li|The bank? Go straight on, take the second street on the left, and it's opposite the post office.|Where is the bank?|Next to the post office.;*Opposite the post office.;Behind the post office.",
+'di|This shop is cheaper than the one in the centre.'],
+[{t:'wr',kind:'Article (Part 2)',task:'You see this notice in an English-language magazine: "Articles wanted! My favourite place in my town. Where is it? What can you do there? Why do you like it?" Write your article.',model:"My favourite place in my town\nMy favourite place is a small park next to the river, about ten minutes from my house. It isn't the biggest park in town, but it's the most peaceful.\nThere you can walk along the river, ride a bike or just sit under the trees and read. On Sundays there's a market where people sell handmade things and delicious cakes.\nI love it because it's quieter than the centre and the views at sunset are amazing. When I feel stressed, a walk there always helps me relax."}],
+[{t:'sp',part:'Part 2 – Describir una foto',intro:'Hablá solo/a durante 1 minuto describiendo la escena.',scene:'Dos amigas en un local de ropa. Una se prueba una campera roja frente a un espejo; la otra tiene varias bolsas en la mano y se ríe. Hay percheros con ropa y un cartel que dice "SALE – 50%".',qs:['Describe the photo. Talk about the people, the place, what they are doing and how they feel.'],tips:'Ordená la descripción: primero el lugar ("They are in a clothes shop"), después las personas y lo que hacen, después tu opinión ("It looks like they are having fun"). Hablá todo el minuto: si te sobra tiempo, imaginá qué pasó antes o después.'}]
+]},
+{n:'Salud y reglas',g:'Modales: must, have to, should, can, could, might',L:[
+["mc|You ___ smoke in the hospital. It's forbidden.|don't have to;*mustn't;shouldn't to|Mustn't = está prohibido.",
+"mc|You ___ bring food. Lunch is included.|mustn't;*don't have to;can't to|Don't have to = no hace falta.",
+'ty|You look ill. You ___ see a doctor. (deberías)|should',
+'mc|I ___ swim when I was five.|*could;can;might|Could = habilidad en el pasado.',
+'ty|At my school, students ___ wear a uniform. It\'s a rule. (tienen que)|have to/must',
+'mc|The lights are on. She ___ be at home.|*must;has to;should to|Must = deducción (seguro que…).',
+"mc|He ___ be in Japan. I saw him in town an hour ago!|*can't;mustn't;doesn't have to|Can't = deducción negativa (es imposible que…).",
+'or|¿Podría abrir la ventana?|Could I open the window'],
+['mc|Yesterday I ___ work late because we had a meeting.|must;*had to;have to|El pasado de must / have to es had to.',
+"ty|You ___ eat so much sugar. (no deberías)|shouldn't/should not",
+'mc|___ you help me with this box, please?|*Could;Should;Must|Pedido amable: Could you…?',
+'mc|If you have a fever, you ___ stay in bed.|*ought to;ought;must to|Ought to = should.',
+"ty|I'm not sure where Tom is. He ___ be at the gym. (quizás)|might/may/could",
+"mc|You ___ to drink more water.|should;*need;must|Need to + verbo; should y must van sin \"to\".",
+"ty|We ___ get up early tomorrow. It's Sunday! (no tenemos que)|don't have to/do not have to",
+"mc|What's the matter? — I've ___ a headache.|*got;had;get|Have got a headache."],
+['ma|sore throat=dolor de garganta;cough=tos;temperature=fiebre;prescription=receta',
+'mc|I ___ my ankle playing football.|broke up;*twisted;hurted|Twist your ankle = torcerse el tobillo.',
+'ty|The person who helps doctors and looks after patients in a hospital is a ___.|nurse',
+'mc|You should ___ more exercise.|make;*do;play|Do exercise.',
+'ma|healthy=saludable;fit=en forma;stressed=estresado;exhausted=agotado',
+'mc|I need to make an ___ with the dentist.|*appointment;date;meeting|Appointment = turno.',
+'ty|Eat lots of fruit and ___. (verduras)|vegetables',
+"mc|She's ___ a cold, so she's staying at home.|*got;taken;made|She's got a cold = está resfriada."],
+[{t:'rd',text:"City Gym – Rules for members\nMembers must show their card at reception every time they visit. You don't have to book for the gym, but you must book exercise classes at least 24 hours before. Please bring a towel – you can't use the machines without one. Children under 16 can use the pool only with an adult. Lockers are free, but you should bring your own lock.",qs:[
+"mc|What do members have to do before a class?|Show a doctor's note.;*Book a day before.;Pay extra.",
+"mc|What can't you do without a towel?|Use the pool.;*Use the machines.;Enter the gym.",
+'mc|What should members bring for the lockers?|Money.;A key.;*A lock.']},
+"li|You don't need to take the tablets with food, but you mustn't drink alcohol while you're taking them.|What mustn't the patient do?|Take the tablets with food.;*Drink alcohol.;Take more than two tablets.",
+"li|I've had this cough for a week. I thought it was a cold, but now I've got a temperature too.|How long has the speaker had the cough?|Two days.;*A week.;A month.",
+'di|You should drink more water and get some rest.'],
+[{t:'wr',kind:'Email (Part 1)',task:'Your English friend Jo writes: "I want to get fit this year, but I never have time! What do you do to stay healthy? Which sport should I try? Have you got any other advice?" Write an email to Jo. Answer all the questions.',model:"Hi Jo,\nGreat idea! I know it's hard to find time. I try to stay healthy by walking to work and cooking at home instead of eating fast food.\nI think you should try swimming. It's good for your whole body and you don't have to be very fit to start. There's probably a pool near your office, so you could go at lunchtime.\nMy other advice is to sleep at least seven hours and drink lots of water. And don't try to do too much at the beginning!\nGood luck,\nMaría"}],
+[{t:'sp',part:'Part 3 – Tarea en pareja',intro:'Hablen juntos 2–3 minutos y lleguen a una decisión.',scene:'Un amigo quiere llevar una vida más sana. Ideas: anotarse en un gimnasio, cocinar más en casa, dormir ocho horas, ir caminando al trabajo, no usar el celular a la noche, tomar más agua.',qs:['Talk together about these ideas and decide which two are the best.'],tips:'Hablá de cada opción antes de decidir. Frases: "I think … is the best because…", "Yes, but what about…?", "Let\'s choose…". No hace falta que estén de acuerdo.'}]
+]},
+{n:'Medio ambiente',g:'Condicionales 0, 1 y 2, unless, when, as soon as',L:[
+['mc|If you heat ice, it ___.|will melt;*melts;melted|Zero conditional (verdad general): presente + presente.',
+"mc|If it ___ tomorrow, we'll stay at home.|will rain;*rains;rained|First conditional: if + presente, will + verbo.",
+"ty|If we don't recycle, there ___ (be) more rubbish.|will be/'ll be",
+'mc|If I ___ rich, I would buy an electric car.|am;*were;will be|Second conditional: if + pasado, would + verbo.',
+"ty|If I had more time, I ___ (learn) to play the guitar.|would learn/'d learn",
+"mc|I won't go ___ you come with me.|if;*unless;when|Unless = a menos que.",
+'mc|What would you do if you ___ the lottery?|win;*won;would win|Situación imaginaria → pasado después de if.',
+'or|Si llueve, me voy a quedar en casa.|If it rains I will stay at home/I will stay at home if it rains'],
+['ty|If I ___ (be) you, I would talk to her.|were/was|"If I were you" sirve para dar consejos.',
+"mc|We'll miss the bus ___ we hurry.|if;*unless;when|Unless = si no.",
+'mc|If people used public transport more, there ___ less pollution.|will be;*would be;is|Second conditional.',
+'ty|If you ___ (leave) the lights on, you waste energy.|leave|Zero conditional.',
+"mc|Which sentence is correct?|If I will see him, I'll tell him.;*If I see him, I'll tell him.;If I saw him, I'll tell him.|Después de \"if\" no se usa \"will\".",
+"ty|I ___ (not / buy) that car if I were you. It uses too much petrol.|wouldn't buy/would not buy",
+"mc|As soon as I ___ home, I'll call you.|will get;*get;got|Después de as soon as / when con sentido de futuro → presente.",
+'mc|If the planet gets warmer, sea levels ___.|*will rise;would rise;rose|First conditional.'],
+['ma|rubbish=basura;recycle=reciclar;waste=desperdiciar;plastic bag=bolsa de plástico',
+'mc|We should ___ energy by turning off the lights.|*save;keep;spare|Save energy = ahorrar energía.',
+'ma|climate change=cambio climático;pollution=contaminación;rainforest=selva tropical;solar panel=panel solar',
+'ty|Animals that might disappear for ever are ___. (en peligro de extinción)|endangered',
+'mc|Please ___ off the tap while you brush your teeth.|*turn;put;make|Turn off = apagar / cerrar.',
+'ty|Paper, glass and plastic can be ___ (recycle).|recycled',
+"mc|There's a lot of ___ in big cities because of the traffic.|*pollution;polluted;pollute|Hace falta el sustantivo.",
+'mc|We need to ___ care of the planet.|*take;make;do|Take care of = cuidar.'],
+[{t:'rd',text:"A school without plastic\nStudents at Riverside School have stopped using plastic bottles. 'If everyone brings a metal bottle, we can save thousands of bottles a year,' says Emma, 15, who started the project. The school installed water fountains in March, and the canteen now sells drinks only in glass.\nNot everyone was happy at first – some parents said metal bottles were too expensive. So the students organised a cake sale and bought bottles for families who couldn't pay.",qs:[
+'mc|Who started the project?|A teacher.;*A student.;A parent.',
+'mc|What changed in the canteen?|It closed.;*It sells drinks only in glass.;It sells metal bottles.',
+'mc|Why did the students have a cake sale?|To buy water fountains.;*To help families buy bottles.;To pay for a trip.']},
+"li|If we take the bikes instead of the car, we'll save money and we won't have to look for parking.|What does the speaker suggest?|Taking the car.;*Going by bike.;Taking the bus.",
+"li|I'd love to have solar panels, but they're very expensive. If they were cheaper, I'd buy them tomorrow.|Why hasn't the speaker got solar panels?|*They cost too much.;She doesn't like them.;Her house is too small.",
+'di|If we recycle more, we will produce less rubbish.'],
+[{t:'wr',kind:'Article (Part 2)',task:'You see this notice on an English-language website: "Articles wanted! What can young people do to protect the environment? What do you do? What should everyone do?" Write your article.',model:"Small changes, big results\nMany young people think they can't help the planet, but that's not true. If we all make small changes, the results will be huge.\nI always take a cloth bag when I go shopping, and I try to go everywhere by bike. At home, my family recycles paper, glass and plastic.\nI think everyone should use less plastic and save energy. For example, if we turned off the lights when we leave a room, we would save a lot of electricity. It's easy – we just have to start!"}],
+[{t:'sp',part:'Part 4 – Conversación',intro:'Contestá con tu opinión, una razón y un ejemplo.',qs:['Do people in your town recycle?','What would you do to make your city greener?','Is it better to travel by bike or by car? Why?','Should shops stop using plastic bags?'],tips:'Es un buen momento para usar condicionales: "If I were the mayor, I would…", "If people used bikes more, there would be less traffic".'}]
+]},
+{n:'Tecnología e inventos',g:'Voz pasiva y oraciones de relativo',L:[
+['mc|English ___ in many countries.|speaks;*is spoken;is speaking|Pasiva en presente: is/are + participio.',
+'ty|The telephone ___ (invent) by Bell in 1876.|was invented|Pasiva en pasado: was/were + participio.',
+'mc|These phones ___ in China.|*are made;make;are making',
+'ty|The emails ___ (send) yesterday.|were sent',
+'mc|My bike ___ last night!|stole;*was stolen;is stolen',
+'mc|The room is cleaned ___ the hotel staff every day.|from;*by;of|By = por (quién lo hace).',
+'ty|Paper ___ (make) from wood.|is made',
+'or|Este puente fue construido en 1920.|This bridge was built in 1920/In 1920 this bridge was built'],
+['mc|That\'s the man ___ fixed my computer.|which;*who;where|Who = para personas.',
+'mc|This is the app ___ I use to learn words.|who;*which;where|Which / that = para cosas.',
+"mc|That's the shop ___ I bought my laptop.|which;who;*where|Where = para lugares.",
+'ty|A charger is a thing ___ you use to charge your phone. (cosa)|that/which',
+'mc|The woman ___ phone was stolen called the police.|who;*whose;which|Whose = cuyo/a.',
+'mc|Which sentence is correct?|My sister, that lives in Spain, is a nurse.;*My sister, who lives in Spain, is a nurse.;My sister, which lives in Spain, is a nurse.|Entre comas no se usa "that".',
+'ty|Is this the laptop ___ was on sale? (cosa)|that/which',
+'mc|The website ___ by millions of people every day.|uses;*is used;is using|Pasiva: lo usan millones.'],
+['ma|download=descargar;charge=cargar;screen=pantalla;password=contraseña',
+"mc|I can't ___ online. The Wi-Fi isn't working.|get;*go;make|Go online = conectarse.",
+'ma|log in=iniciar sesión;switch on=encender;type=escribir con teclado;delete=borrar',
+'ty|A small computer you can carry is a ___ (l...).|laptop',
+'mc|My battery is ___. Can I use your charger?|*flat;broken off;tired|Flat battery = batería descargada.',
+"ty|Don't forget to ___ your document before you close it. (guardar)|save",
+'mc|She ___ a photo on Instagram.|*posted;sent up;put out|Post = publicar.',
+'mc|Who ___ the light bulb?|discovered;*invented;found|Invent = inventar algo nuevo.'],
+[{t:'rd',text:"The first smartphone?\nMany people think the first smartphone appeared in 2007. In fact, a phone called the Simon was sold in 1994. It was developed by IBM and it could send emails and faxes. It also had a touch screen, which was very unusual at the time. However, the battery lasted only about one hour and the phone was very heavy, so only around 50,000 were sold.",qs:[
+'mc|Who developed the Simon?|Apple.;*IBM.;Nokia.',
+'mc|What was unusual about the Simon?|Its camera.;*Its touch screen.;Its long battery life.',
+"mc|Why weren't many sold?|It was too cheap.;*Its battery was poor and it was heavy.;It couldn't send emails."]},
+"li|I'm calling about the laptop I bought last week. The screen works fine, but the keyboard stopped working yesterday.|What's the problem with the laptop?|The screen.;*The keyboard.;The battery.",
+'li|My cousin, who works in Canada, sent me this watch. It was made in Switzerland.|Where was the watch made?|In Canada.;*In Switzerland.;In Argentina.',
+'di|This photo was taken by my brother.'],
+[{t:'wr',kind:'Email (Part 1)',task:'Your English friend Chris writes: "I want to buy a new phone or a laptop, but I can\'t buy both. Which is more useful? How do you use technology every day? Can you recommend a good app?" Write an email to Chris. Answer all the questions.',model:"Hi Chris,\nIt's a difficult choice! I think a laptop is more useful if you study or work, because it's easier to write long documents on it. But if you travel a lot, a phone is better.\nI use technology all day. I check my emails on my phone in the morning, I study with my laptop and at night I watch series online.\nI'd recommend an app which helps you learn languages. I use it every day and my English has improved a lot!\nBye for now,\nSofía"}],
+[{t:'sp',part:'Part 2 – Describir una foto',intro:'Hablá solo/a durante 1 minuto describiendo la escena.',scene:'Un grupo de estudiantes en una biblioteca. Dos usan laptops, uno lee un libro de papel y otro tiene auriculares y mira el celular. Hay una ventana grande y afuera es de noche.',qs:['Describe the photo. Talk about the people, the place and what they are doing.'],tips:'Usá relativos para dar detalles: "The boy who is wearing headphones…", "a library which has a big window". Y "maybe / probably / might" para suponer: "They might be studying for an exam".'}]
+]},
+{n:'Tiempo libre',g:'Gerundios e infinitivos, phrasal verbs',L:[
+['mc|I enjoy ___ in the mountains.|to walk;*walking;walk|Enjoy + -ing.',
+'mc|She decided ___ a guitar course.|taking;*to take;take|Decide + to + verbo.',
+'ty|Would you like ___ (come) to my party?|to come|Would like + to + verbo.',
+"mc|I'm good at ___.|to cook;*cooking;cook|Después de una preposición → -ing.",
+'ty|He stopped ___ (smoke) two years ago.|smoking',
+'mc|We want ___ a new hobby this year.|starting;*to start;start|Want + to + verbo.',
+'mc|___ is good for your health.|Swim;*Swimming;To swimming|El gerundio puede ser sujeto.',
+'or|Me encanta leer antes de dormir.|I love reading before I go to sleep/I love reading before going to sleep'],
+["mc|I'd like to ___ yoga. (empezar un hobby)|take off;*take up;take on|Take up = empezar una actividad.",
+'mc|She ___ some old photos while she was cleaning.|*came across;came up;came off|Come across = encontrar por casualidad.',
+"ty|Can you ___ the music down? It's too loud. (bajar)|turn",
+"mc|I don't ___ with my brother. We always argue.|*get on;get up;get over|Get on (with) = llevarse bien.",
+'mc|We ran ___ of milk, so I went to the shop.|away;*out;off|Run out of = quedarse sin.',
+"mc|I'm looking ___ my glasses. Have you seen them?|after;*for;at|Look for = buscar.",
+'ty|She looks ___ her little brother after school. (cuida)|after|Look after = cuidar.',
+"mc|Don't give ___! You can do it.|*up;out;in|Give up = rendirse."],
+['ma|board games=juegos de mesa;gardening=jardinería;knitting=tejer;hiking=senderismo',
+'mc|I ___ karate twice a week.|play;*do;go|Do + artes marciales y actividades sin pelota.',
+'mc|We ___ cycling every Sunday.|do;play;*go|Go + actividad en -ing.',
+'mc|My brother ___ tennis.|does;*plays;goes|Play + deportes con pelota.',
+'ma|band=banda;audience=público;stage=escenario;ticket=entrada',
+"ty|I'm a big ___ of that band. (fanático)|fan",
+'mc|Are you ___ in joining the book club?|interesting;*interested;interest|Interested in + -ing.',
+"mc|I can't stand ___ for a long time.|to waiting;*waiting;wait|Can't stand + -ing = no soporto."],
+[{t:'rd',text:"Book club – join us!\nWe meet on the first Tuesday of every month at the Central Library, from 7 to 8.30 pm. Each month we read a different book, and members take turns choosing it. You don't need to finish the book before the meeting, but it helps! Coffee and biscuits are free.\nIf you'd like to join, just send an email to the library – there's no need to pay.",qs:[
+'mc|When does the club meet?|Every Tuesday.;*Once a month.;Every weekend.',
+'mc|Who chooses the book?|The librarian.;*Different members each month.;The writer.',
+'mc|What do you need to do to join?|Pay a small fee.;Finish a book.;*Send an email.']},
+"li|I used to play the piano, but I gave up when I started university. Now I'd like to take up the guitar.|What instrument does the speaker want to learn?|The piano.;*The guitar.;The drums.",
+"li|Let's go to the concert on Friday. — Hmm, I can't stand crowds. How about watching a film at home instead?|What does the second speaker prefer?|*Watching a film at home.;Going to a concert.;Going out for dinner.",
+'di|I enjoy going for long walks at the weekend.'],
+[{t:'wr',kind:'Story (Part 2)',task:'Your English teacher has asked you to write a story. Your story must begin with this sentence: "It was a quiet Sunday afternoon when my phone rang." Write your story.',model:"It was a quiet Sunday afternoon when my phone rang. It was my friend Leo, and he sounded very excited. 'You won't believe it,' he said. 'We've won two tickets for the concert tonight!'\nI didn't remember entering any competition, but Leo explained that he had sent our names a month ago. We only had two hours to get ready, so I stopped watching TV and took a quick shower.\nThe concert was fantastic. We sang and danced all night. I'll never forget that Sunday!"}],
+[{t:'sp',part:'Part 3 – Tarea en pareja',intro:'Hablen juntos 2–3 minutos y lleguen a una decisión.',scene:'Tu ciudad quiere organizar actividades para jóvenes. Ideas: un club de cine, un torneo deportivo, un festival de música, clases de cocina, un intercambio de idiomas.',qs:['Talk together about these ideas and decide which would be the most popular.'],tips:'Usá gerundios e infinitivos: "I think young people enjoy watching films", "They would like to learn new things". Pedile la opinión al otro: "Do you agree?"'}]
+]},
+{n:'Trabajo y estudio',g:'Estilo indirecto y conectores',L:[
+['mc|"I\'m tired." → She said she ___ tired.|is;*was;has been|En estilo indirecto el presente pasa a pasado.',
+'ty|"I like pizza." → He said he ___ pizza.|liked',
+'mc|"We will help you." → They said they ___ help me.|will;*would;can|will → would.',
+'mc|She ___ me that she had a new job.|said;*told;spoke|Tell + persona; say (that) + frase.',
+'ty|"I can swim." → He said he ___ swim.|could|can → could.',
+'mc|"Where do you work?" → She asked me where I ___.|do work;*worked;did I work|En las preguntas indirectas el orden es como en una afirmación.',
+'ty|"I have finished." → She said she ___ finished.|had|present perfect → past perfect.',
+'or|Me dijo que estaba ocupado.|He told me that he was busy/He told me he was busy'],
+["mc|I studied a lot. ___, I didn't pass the test.|Because;*However;So|However = sin embargo.",
+'mc|___ it was raining, we went for a walk.|*Although;Because;Despite|Although + oración = aunque.',
+'mc|I was tired, ___ I went to bed early.|because;*so;but|So = por eso (consecuencia).',
+"ty|I couldn't sleep ___ the neighbours were very noisy. (porque)|because/as/since",
+"mc|First, open the app. ___, click on 'Settings'.|Finally;*Then;Although|Then = después.",
+'mc|___ the bad weather, the trip was great.|Although;*Despite;However|Despite + sustantivo = a pesar de.',
+'ty|I like tea and coffee. I like juice ___. (también, al final)|too/as well',
+'mc|Which is the best way to end an informal email?|*Write back soon! Love, Ana;Yours faithfully, Ana;I look forward to your application.|Email informal → cierre informal.'],
+['ma|apply for=postularse;salary=sueldo;interview=entrevista;degree=título universitario',
+'mc|She ___ an exam last week and passed.|*took;made;gave|Take an exam = rendir un examen.',
+"mc|I'd like to ___ a course in photography.|make;*do;have|Do a course = hacer un curso.",
+'ty|The person you work for is your ___ (b...).|boss',
+'ma|part-time=medio tiempo;deadline=fecha límite;colleague=compañero de trabajo;CV=currículum',
+'mc|If you fail the exam, you can ___ it in June.|*retake;remake;return|Retake = volver a rendir.',
+'ty|A person who studies at university is a ___.|student',
+'mc|He lost his job. He was ___ because he was always late.|*fired;stopped;burnt|Fire = despedir.'],
+[{t:'rd',text:"Dear Mr Lewis,\nI am writing to apply for the part-time job as a tour guide that I saw on your website. I am 22 and I am studying tourism at university. Last summer I worked in a hotel, where I helped guests plan their trips. I speak Spanish and English, and I am learning Portuguese. I am available at weekends and during the holidays.\nI look forward to hearing from you.\nYours sincerely,\nLaura Gómez",qs:[
+'mc|Why is Laura writing?|To book a tour.;*To ask for a job.;To complain about a hotel.',
+'mc|What did Laura do last summer?|She studied Portuguese.;*She worked in a hotel.;She was a tour guide.',
+'mc|When can Laura work?|Every morning.;*At weekends and in the holidays.;Only in summer.']},
+"li|My boss told me I could leave early today, so I'm going to pick up the kids from school.|Why is the speaker leaving early?|She's ill.;*Her boss said she could.;She has an interview.",
+'li|I wanted to study medicine, but the course was too long, so I chose nursing instead.|What did the speaker decide to study?|Medicine.;*Nursing.;Teaching.',
+'di|She told me that she was looking for a new job.'],
+[{t:'wr',kind:'Email (Part 1)',task:'Your English friend Kim writes: "I\'ve finished school and I don\'t know what to do next: go to university or get a job? What did you do after school? What do you think I should do?" Write an email to Kim. Answer all the questions.',model:"Hi Kim,\nCongratulations on finishing school! I understand how you feel – it's a big decision.\nAfter school I started university, but I also worked part-time in a shop. It was hard, but I learned a lot and earned some money.\nI think you should think about what you enjoy. If there's a subject you love, university is a great idea. However, if you're not sure, you could work for a year first. That way you'll have more time to decide.\nWrite back soon,\nTomás"}],
+[{t:'sp',part:'Part 4 – Conversación',intro:'Contestá con tu opinión, una razón y un ejemplo.',qs:['Is it better to study or to work after school?','What job would you like to do in the future?','Is it important to speak English for work? Why?','Would you like to work from home?'],tips:'Conectores que suman puntos: "however", "although", "because", "so", "for example". Si no entendés una pregunta, pedí que la repitan: "Sorry, could you repeat that, please?"'}]
+]},
+{n:'Repaso final',g:'Todo junto, con formato de examen',names:['Repaso de gramática','Reading: huecos','Reading largo','Listening','Writing final','Speaking completo'],letters:['G','R','R','L','W','S'],L:[
+['mc|I ___ here since 2020.|live;*have lived;lived|Since + momento → present perfect.',
+"mc|If I ___ more money, I'd travel more.|have;*had;would have|Second conditional.",
+'ty|The museum ___ (visit) by thousands of tourists every year.|is visited|Pasiva en presente.',
+"mc|She's the girl ___ won the competition.|which;*who;whose|Who para personas.",
+'ty|While we ___ (walk) home, it started to snow.|were walking|Acción en progreso interrumpida.',
+"mc|You ___ wear a seatbelt. It's the law.|*must;should;might|Obligación → must.",
+'ty|"I\'m hungry." → He said he ___ hungry.|was|Estilo indirecto.',
+"mc|I'm looking forward to ___ you soon.|see;*seeing;saw|Look forward to + -ing."],
+['mc|Last year I decided to ___ up running.|*take;make;get|Take up = empezar un hobby.',
+'mc|At first I could only run ___ five minutes.|since;*for;during|For + duración.',
+'mc|My friend ___ me to join a running club.|*encouraged;suggested;made|Encourage someone to do something.',
+'mc|Now I run three times a week and I feel much ___.|good;*better;best|Much + comparativo.',
+'ty|I have lived here ___ I was a child.|since',
+'ty|She is the person ___ helped me most.|who/that',
+"ty|We didn't go out ___ it was raining.|because/as/since",
+'ty|Have you ___ been to Scotland?|ever'],
+[{t:'rd',text:"Marina has been a wildlife photographer for ten years. She travels to some of the coldest places on Earth to take photos of animals. 'People think my job is exciting, and it is, but it's also very hard,' she says. 'Sometimes I wait for days in the snow and don't see a single animal.'\nMarina became interested in photography when her grandfather gave her an old camera for her twelfth birthday. She studied biology at university, and she still thinks it's important to understand animals before photographing them.\nHer advice for young photographers? 'Be patient, and never disturb the animals just to get a better picture.'",qs:[
+'mc|How long has Marina been a wildlife photographer?|Twelve years.;*Ten years.;Since she was a child.',
+"mc|What does Marina say about her job?|It's easy and fun.;*It's exciting but difficult.;It's often boring.",
+'mc|How did Marina become interested in photography?|At university.;*Through a present from her grandfather.;On a trip to the snow.',
+"mc|What is Marina's advice?|Buy a good camera.;Study biology first.;*Don't disturb the animals."]}],
+['li|The museum is usually open until six, but today it closes at four because of a special event.|What time does the museum close today?|At six.;*At four.;At five.',
+"li|I wanted the chicken, but they didn't have any left, so I had fish. My husband had pasta.|What did the woman eat?|Chicken.;*Fish.;Pasta.",
+"li|The meeting was going to be on Tuesday, but now it's been moved to Thursday at the same time.|When is the meeting now?|On Tuesday.;On Wednesday.;*On Thursday.",
+"li|We can meet at the café or at the library. The café's closer, but the library is quieter, so let's go there.|Where will they meet?|At the café.;*At the library.;At the station.",
+'di|Although it was cold, we decided to go to the beach.'],
+[{t:'wr',kind:'Email (Part 1)',task:'Your English friend Pat writes: "I heard you\'re taking the B1 Preliminary exam! How are you preparing for it? Which part is the most difficult for you? How are you going to celebrate after the exam?" Write an email to Pat. Answer all the questions.',model:"Hi Pat,\nYes, it's true! The exam is in March and I'm quite nervous. I'm preparing with my partner: we study every day for about an hour and we do practice tests at weekends.\nFor me, the most difficult part is listening, because people speak very fast. To improve, I watch series in English with subtitles.\nAfter the exam we're going to have dinner at our favourite restaurant. If we pass, we'll plan a trip abroad!\nWish me luck,\nCami"}],
+[{t:'sp',part:'Speaking completo (Parts 1–4)',intro:'Simulacro del Speaking entero, unos 12–17 minutos. Hacelo con tu compañero/a: uno hace de examinador/a y después cambian.',scene:'Part 2: una persona cocinando en una cocina pequeña, con verduras sobre la mesa y una receta en una tablet. Part 3: van a hacerle un regalo de despedida a un compañero que se muda a otro país. Opciones: un libro, una foto enmarcada, una cena, ropa, un álbum con mensajes.',qs:["Part 1: Where do you live? What do you like about it? What did you do last weekend?",'Part 2: Describe the photo for one minute.','Part 3: Talk together about the presents and decide which is the best.','Part 4: Do you like giving presents? What is the best present you have ever received? Is it better to give money or a present?'],tips:'Acordate: en Part 1 respuestas de 2–3 oraciones; en Part 2 hablá el minuto completo; en Part 3 interactuá y decidan; en Part 4 opinión + razón + ejemplo.'}]
+]}
+];
+
+
+/* ======================= GUÍAS ======================= */
+const GUIDE=[
+['Present simple para rutinas y verdades generales: I work, she works (con he/she/it se agrega -s).','Negativo y pregunta: don\'t / doesn\'t + verbo base; do / does + sujeto + verbo.','Present continuous (am/is/are + -ing) para lo que pasa ahora o en esta época: I\'m studying this month.','Los verbos de estado (like, love, know, understand, want, have = tener) no van en -ing.','Adverbios de frecuencia (always, usually, never) antes del verbo, pero después de "be": She is never late.'],
+['Past simple para acciones terminadas: yesterday, last week, two years ago. Irregulares: went, saw, bought, caught.','Past continuous (was/were + -ing) para la escena de fondo o la acción interrumpida: I was cooking when he called.','Used to = hábito o estado del pasado que ya no pasa: I used to play tennis.','Negativo y pregunta: didn\'t use to / Did you use to…? (sin d).'],
+['Present perfect = have/has + participio: I have seen, she has gone.','Experiencias de vida: ever / never. Novedades: just. Ya / todavía: already / yet.','For + período (for ten years); since + punto de inicio (since 2019).','Si decís cuándo pasó (yesterday, in 2020) → past simple.','Been = fue y volvió; gone = fue y todavía no volvió.'],
+['Will: decisiones en el momento, promesas y predicciones con "I think": I\'ll help you.','Going to: planes ya decididos y predicciones con evidencia: Look at the clouds! It\'s going to rain.','Present continuous: planes acordados con hora o lugar: I\'m meeting Ana at six.','Present simple: horarios (The train leaves at 8). Might / may: posibilidad.','Después de when / as soon as / if con sentido futuro → presente: When I get home, I\'ll call you.'],
+['Comparativos: adjetivo corto + -er (cheaper), largo con more (more expensive) + than.','Superlativos: the + -est (the cheapest) / the most (the most beautiful).','Irregulares: good → better → the best; bad → worse → the worst.','as … as para igualdad: not as big as. Too + adjetivo = demasiado; adjetivo + enough = suficiente.','Few (contables) / little (incontables). Some en afirmaciones, any en preguntas y negativos.'],
+['Must / have to: obligación. Mustn\'t: está prohibido.','Don\'t have to: no hace falta (no es una prohibición).','Should / ought to: consejo. Could you…? para pedir algo amablemente.','Must = deducción segura (She must be at home); can\'t = imposible (He can\'t be in Japan).','El pasado de must / have to es had to.'],
+['Zero conditional (verdades): if + presente, presente. If you heat ice, it melts.','First conditional (posible): if + presente, will + verbo. If it rains, I\'ll stay home.','Second conditional (imaginario): if + pasado, would + verbo. If I were rich, I would travel.','Unless = if not. Nunca va "will" después de "if".'],
+['Pasiva = be + participio: is made, are spoken, was built, were sent.','Se usa cuando importa la acción más que quién la hace. "By" = por.','Relativos: who (personas), which (cosas), where (lugares), whose (de quién).','That reemplaza a who / which, pero no entre comas.'],
+['Verbo + -ing: enjoy, finish, stop, can\'t stand, mind, y después de preposiciones (good at cooking).','Verbo + to: want, decide, hope, need, would like.','El -ing puede ser sujeto: Swimming is good for you.','Phrasal verbs clave: take up, give up, look for, look after, run out of, get on with, come across.'],
+['Estilo indirecto: el verbo "retrocede": am → was, will → would, can → could, have done → had done.','Say (that) + frase; tell + persona: She told me…','Preguntas indirectas con orden de afirmación: She asked me where I worked.','Conectores: however (sin embargo), although + oración, despite + sustantivo, so (por eso), because.'],
+['Hacé un examen oficial de muestra completo, con tiempo, como si fuera el real.','Writing: respondé todo lo que pide la consigna, unas 100 palabras, con saludo, despedida y conectores.','Speaking: respuestas de 2–3 oraciones, hablá el minuto completo en la foto y conversá con tu compañero en la Part 3.','Listening: leé las preguntas antes de escuchar; cada audio se escucha dos veces.']
+];
+
+/* ======================= DIAGNÓSTICO ======================= */
+const DIAG=[
+'A1~mc|My sister ___ a teacher.|*is;are;am',
+'A1~mc|___ you like pizza?|*Do;Does;Are',
+'A1~mc|There ___ two books on the table.|is;*are;be',
+'A1~mc|I go to school ___ bus.|in;*by;on',
+'A2~mc|Yesterday I ___ to the cinema.|go;*went;gone',
+'A2~mc|She ___ TV at the moment.|watches;*is watching;watch',
+"A2~mc|This is ___ film I've ever seen.|the better;*the best;the most good",
+"A2~mc|We ___ go to the party tomorrow. We've decided.|*are going to;going;goes to",
+'A2~ty|How ___ sugar do you want? (cuánta)|much',
+"A2~mc|I can't come because I ___ work.|*have to;must to;has to",
+'A2~li|I was going to take the train, but it was cancelled, so my brother gave me a lift.|How did the speaker travel?|By train.;*By car.;By bus.',
+"B1~mc|I've lived here ___ 2018.|for;*since;from",
+'B1~mc|If it rains, we ___ at home.|*will stay;would stay;stayed',
+'B1~mc|The bridge ___ in 1890.|built;*was built;has built',
+"B1~mc|She's the woman ___ car was stolen.|who;which;*whose",
+"B1~mc|I'm not used to ___ up so early.|get;*getting;got",
+'B1~mc|"I\'m tired." → He said he ___ tired.|is;*was;has',
+'B1~ty|I enjoy ___ (read) in bed.|reading',
+'B1~mc|___ it was cold, we went swimming.|Despite;*Although;However',
+'B1~li|The course starts on the fifteenth, but you need to register by the tenth at the latest.|What is the last day to register?|The fifteenth.;*The tenth.;The fifth.',
+'B2~mc|If I had known, I ___ you.|would tell;*would have told;will tell',
+'B2~mc|By next year, she ___ her degree.|*will have finished;will finish;finishes',
+'B2~mc|I wish I ___ more time.|have;*had;will have',
+'B2~mc|He denied ___ the money.|to take;*taking;take',
+'B2~mc|She suggested ___ to the beach.|*going;to go;we going',
+'B2~mc|You ___ have told me! I would have helped.|must;*should;can'
+];
+const LV={
+ 'A1':['Básico','1,5 a 2 h por día','Tenés una base inicial. Llegar al B1 en marzo es muy ajustado: si lo intentás, vas a necesitar entre 1,5 y 2 horas por día. Seguí el camino desde la unidad 1 sin saltear nada y repetí el diagnóstico a mitad de enero. Si para entonces no llegaste a A2+, conviene apuntar al B1 de mitad de año.'],
+ 'A2':['Elemental','1 a 1,5 h por día','Tenés el A2 firme. Para el B1 en marzo, dedicá entre 1 y 1,5 horas por día: una o dos lecciones de la app más práctica con los exámenes oficiales de muestra. Repetí el diagnóstico a mitad de enero para ver tu avance.'],
+ 'A2+':['Elemental alto','Alrededor de 1 h por día','Estás entre A2 y B1: ¡muy buen punto de partida! Con alrededor de una hora por día y el camino completo, el B1 en marzo es alcanzable. Repetí el diagnóstico a mitad de enero.'],
+ 'B1':['Intermedio','45 min a 1 h por día','Ya andás por el nivel B1. Con 45 minutos a una hora por día enfocados en el formato del examen (sobre todo Writing y Speaking) deberías aprobar. Más adelante podrías pensar en el B2 First.'],
+ 'B2':['Intermedio alto','30 a 45 min por día','Tus respuestas están en nivel B2. Podrías apuntar directamente al B2 First: si no llegás al B2 pero quedás cerca, igual te certifican B1. Usá la app para repasar y concentrate en el formato del examen.']
+};
+/* ======================= UTILIDADES ======================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=o=>{const a=o.findIndex(x=>x[0]==='*');return{o:o.map(x=>x.replace(/^\*/,'')),a}};
+function P(s){
+  if(typeof s!=='string')return s;
+  const f=s.split('|'),t=f[0];
+  if(t==='mc'){const p=pick(f[2].split(';'));return{t,q:f[1],o:p.o,a:p.a,ex:f[3]||''}}
+  if(t==='ty')return{t,q:f[1],a:f[2].split('/'),ex:f[3]||''};
+  if(t==='or')return{t,es:f[1],a:f[2].split('/'),ex:f[3]||''};
+  if(t==='ma')return{t,pairs:f[1].split(';').map(p=>p.split('='))};
+  if(t==='li'){const p=pick(f[3].split(';'));return{t,say:f[1],q:f[2],o:p.o,a:p.a}}
+  if(t==='di')return{t,say:f[1]};
+}
+function items(u,l){
+  const out=[];
+  for(const s of U[u].L[l]){const it=P(s);if(it.t==='rd')for(const q of it.qs)out.push(Object.assign(P(q),{text:it.text}));else out.push(it)}
+  return out;
+}
+function norm(s){
+  return String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/won't/g,'will not').replace(/can't/g,'cannot').replace(/can not/g,'cannot')
+    .replace(/n't/g,' not').replace(/'m/g,' am').replace(/'re/g,' are').replace(/'ll/g,' will').replace(/'ve/g,' have')
+    .replace(/[.,!?¿¡;:"()]/g,' ').replace(/\s+/g,' ').trim();
+}
+function lev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>dkey(new Date());
+const EXAM=new Date(2027,2,6);
+const weekStart=k=>new Date(2026,11,21+7*k);
+const fmt=d=>d.toLocaleDateString('es-AR',{day:'numeric',month:'short'}).replace('.','');
+const COL=[['#1f5ad8','#1745a8'],['#e5383b','#b52428'],['#0e9aa7','#0a7680'],['#f08a24','#c66c12'],['#8c4fd6','#6d38ad']];
+const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ======================= DIBUJOS ======================= */
+const IC={
+ star:'<svg viewBox="0 0 24 24"><path d="M12 2.6l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.1l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z" fill="#fff"/></svg>',
+ cards:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="15" rx="2.5" fill="#fff" opacity=".6"/><rect x="8" y="3" width="13" height="15" rx="2.5" fill="#fff"/></svg>',
+ book:'<svg viewBox="0 0 24 24"><path d="M2.5 5.5c3-1.5 6-1.5 9 .5v14c-3-2-6-2-9-.5zM21.5 5.5c-3-1.5-6-1.5-9 .5v14c3-2 6-2 9-.5z" fill="#fff"/></svg>',
+ head:'<svg viewBox="0 0 24 24"><path d="M4 14a8 8 0 0 1 16 0" fill="none" stroke="#fff" stroke-width="2.6"/><rect x="2.5" y="13" width="5" height="8" rx="2.2" fill="#fff"/><rect x="16.5" y="13" width="5" height="8" rx="2.2" fill="#fff"/></svg>',
+ pen:'<svg viewBox="0 0 24 24"><path d="M15.5 3.5l5 5L9 20l-6 1.2L4.2 15z" fill="#fff"/><path d="M13.5 5.5l5 5" stroke="rgba(0,0,0,.2)" stroke-width="1.6"/></svg>',
+ mic:'<svg viewBox="0 0 24 24"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="#fff"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>',
+ check:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ lock:'<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5" fill="#fff"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="#fff" stroke-width="2.6"/></svg>',
+ gauge:'<svg viewBox="0 0 24 24"><path d="M3.5 17a8.5 8.5 0 0 1 17 0" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><path d="M12 17l4.2-5.2" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><circle cx="12" cy="17" r="2.4" fill="#fff"/></svg>',
+ trophy:'<svg viewBox="0 0 24 24"><path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="#fff"/><path d="M7 5H3.5c0 3 1.5 4.5 3.8 4.8M17 5h3.5c0 3-1.5 4.5-3.8 4.8" fill="none" stroke="#fff" stroke-width="2"/><path d="M10.5 12.5h3v4h-3zM7.5 17h9v3.5h-9z" fill="#fff"/></svg>',
+ guide:'<svg viewBox="0 0 24 24"><path d="M5 3.5h11a3 3 0 0 1 3 3v14H8a3 3 0 0 1-3-3z" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M5 17.5a3 3 0 0 1 3-3h11" fill="none" stroke="#fff" stroke-width="2.2"/></svg>',
+ spark:'<svg viewBox="0 0 24 24"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z" fill="#fff"/><circle cx="19" cy="18" r="2" fill="#fff"/></svg>',
+ flame:'<svg viewBox="0 0 24 24"><path d="M12 1.8c1.2 4.2 6.3 6.4 6.3 12.2a6.3 6.3 0 0 1-12.6 0c0-2.6 1.2-4.4 2.6-5.6.1 2.3 1.2 3.4 2.4 3.6-.6-3.6.2-7.2 1.3-10.2z" fill="#ff9600"/><path d="M12 12c.6 2 3 2.8 3 5.2a3 3 0 0 1-6 0c0-1.4.8-2.4 1.6-3 0 1 .6 1.6 1.2 1.7-.2-1.3-.1-2.6.2-3.9z" fill="#ffd166"/></svg>',
+ flameW:'<svg viewBox="0 0 24 24"><path d="M12 1.8c1.2 4.2 6.3 6.4 6.3 12.2a6.3 6.3 0 0 1-12.6 0c0-2.6 1.2-4.4 2.6-5.6.1 2.3 1.2 3.4 2.4 3.6-.6-3.6.2-7.2 1.3-10.2z" fill="#fff"/></svg>',
+ gem:'<svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z" fill="#1f5ad8"/><path d="M2 9h20M8.5 3L12 9l3.5-6M12 9v12" stroke="#7fa6ff" stroke-width="1.4" fill="none"/></svg>',
+ bolt:'<svg viewBox="0 0 24 24"><path d="M13.5 2L4 14h7l-1.5 8L19 10h-7z" fill="#ffc31f"/></svg>',
+ target:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#2bb35e"/><circle cx="12" cy="12" r="6" fill="#fff"/><circle cx="12" cy="12" r="2.8" fill="#2bb35e"/></svg>',
+ spk:'<svg viewBox="0 0 24 24"><path d="M3.5 9h4l5.5-4.5v15L7.5 15h-4z" fill="#fff"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.6 6a8 8 0 0 1 0 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>',
+ slow:'<svg viewBox="0 0 24 24"><path d="M3 17c0-5 3.6-9 8.5-9S20 12 20 15.5c0 1-.8 1.5-1.8 1.5z" fill="#fff"/><circle cx="20.5" cy="11.5" r="2" fill="#fff"/><path d="M6 17v2.5M15 17v2.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>',
+ ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#2bb35e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ no:'<svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="#e5383b" stroke-width="3.6" stroke-linecap="round"/></svg>'
+};
+const STAR=on=>`<svg viewBox="0 0 24 24"><path d="M12 2.4l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="${on?'#ffc31f':'var(--lock)'}" stroke="${on?'#e0a400':'var(--locks)'}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+/* Ledi, el LED */
+let mid=0;
+function mascot(pose='idle',cls=''){
+  const O='#1b2240',k=++mid,on=pose!=='sad',lit=pose==='happy'||pose==='cheer';
+  const top=on?'#ff8a8a':'#cdb3b5',body=on?'#ff3b3b':'#a98a8e',base=on?'#c81e2a':'#7d6467';
+  const eyes=lit
+    ?`<path d="M41 60q6-8 12 0M67 60q6-8 12 0" fill="none" stroke="${O}" stroke-width="4" stroke-linecap="round"/>`
+    :pose==='sad'
+    ?`<path d="M40 50l11 4M80 50l-11 4" stroke="${O}" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="47" cy="61" rx="5" ry="6.5" fill="${O}"/><ellipse cx="73" cy="61" rx="5" ry="6.5" fill="${O}"/><circle cx="48.5" cy="59" r="1.8" fill="#fff"/><circle cx="74.5" cy="59" r="1.8" fill="#fff"/>`
+    :`<ellipse cx="47" cy="60" rx="5.5" ry="7.5" fill="${O}"/><ellipse cx="73" cy="60" rx="5.5" ry="7.5" fill="${O}"/><circle cx="49" cy="57" r="2.2" fill="#fff"/><circle cx="75" cy="57" r="2.2" fill="#fff"/>`;
+  const mouth=lit
+    ?`<path d="M50 70q10 13 20 0z" fill="${O}" stroke="${O}" stroke-width="2" stroke-linejoin="round"/><path d="M55 76q5-4 10 0q-5 3-10 0z" fill="#ffb3c0"/>`
+    :pose==='sad'?`<path d="M53 75q7-5 14 0" fill="none" stroke="${O}" stroke-width="3.5" stroke-linecap="round"/>`
+    :`<path d="M52 71q8 7 16 0" fill="none" stroke="${O}" stroke-width="3.5" stroke-linecap="round"/>`;
+  const arm=(d,cx,cy)=>`<path d="${d}" fill="none" stroke="${O}" stroke-width="4.5" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="5.5" fill="#fff" stroke="${O}" stroke-width="3.5"/>`;
+  const arms=pose==='cheer'?arm('M31 78q-14-8-15-26',16,50)+arm('M89 78q14-8 15-26',104,50):arm('M31 80q-10 6-10 16',21,97)+arm('M89 80q10 6 10 16',99,97);
+  const leg=d=>`<path d="${d}" fill="none" stroke="${O}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#c3cad8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return `<svg class="m ${cls}" viewBox="0 0 120 140" aria-hidden="true">
+    <defs><radialGradient id="g${k}"><stop offset="0" stop-color="#ff5a5a" stop-opacity="${pose==='cheer'?.6:.4}"/><stop offset="1" stop-color="#ff5a5a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="b${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset=".55" stop-color="${body}"/></linearGradient></defs>
+    ${on?`<circle cx="60" cy="56" r="${pose==='cheer'?58:50}" fill="url(#g${k})"/>`:''}
+    ${lit?`<g class="steam" stroke="#ffd166" stroke-width="4" stroke-linecap="round"><path d="M60 2v9M27 13l6 7M93 13l-6 7M10 38l9 4M110 38l-9 4"/></g>`:''}
+    ${leg('M50 102v34')}${leg('M70 102v12l7 7v9')}
+    <rect x="25" y="89" width="70" height="14" rx="4" fill="${base}" stroke="${O}" stroke-width="4"/>
+    <path d="M30 90V52a30 30 0 0 1 60 0v38z" fill="url(#b${k})" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M52 88v-7h-6M68 88v-9l5-3" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M38 48a23 23 0 0 1 11-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75"/><circle cx="37" cy="56" r="2.6" fill="#fff" opacity=".75"/>
+    <circle cx="38" cy="70" r="5" fill="#ffb3c0" opacity=".8"/><circle cx="82" cy="70" r="5" fill="#ffb3c0" opacity=".8"/>
+    ${eyes}${mouth}${arms}</svg>`;
+}
+
+/* ======================= ESTADO Y GUARDADO ======================= */
+const KEY='camino-b1-v1';
+let S={profiles:{},cur:null,free:false,mute:false};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+const prof=()=>S.profiles[S.cur];
+const blank=()=>({xp:0,done:{},days:{}});
+function merge(a,b){
+  const out={profiles:{},cur:b.cur||a.cur,free:!!(b.free??a.free),mute:!!b.mute};
+  const newer=(p,q)=>!p?q:!q?p:(q.d>p.d?q:p);
+  const names=new Set([...Object.keys(a.profiles||{}),...Object.keys(b.profiles||{})]);
+  for(const n of names){
+    const x=(a.profiles||{})[n]||blank(),y=(b.profiles||{})[n]||blank(),d={},days={};
+    for(const k of new Set([...Object.keys(x.done||{}),...Object.keys(y.done||{})]))d[k]=Math.max(x.done?.[k]||0,y.done?.[k]||0);
+    for(const k of new Set([...Object.keys(x.days||{}),...Object.keys(y.days||{})]))days[k]=Math.max(x.days?.[k]||0,y.days?.[k]||0);
+    out.profiles[n]={xp:Math.max(x.xp||0,y.xp||0),done:d,days};
+    const dg=newer(x.diag,y.diag);if(dg)out.profiles[n].diag=dg;
+  }
+  return out;
+}
+let uid=null,user=null,saving=false,pending=false,timer=null,syncState='off';
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(!uid)return;
+  clearTimeout(timer);timer=setTimeout(push,800);
+}
+async function push(){
+  if(!uid||!window.SYNC)return;
+  if(saving){pending=true;return}
+  saving=true;
+  try{await window.SYNC.save(uid,{profiles:S.profiles,free:!!S.free});syncState='ok'}catch(e){syncState='err'}
+  saving=false;renderSync();if(pending){pending=false;push()}
+}
+async function pull(){
+  if(!uid||!window.SYNC)return;
+  try{
+    const r=await window.SYNC.load(uid);
+    if(r)S=merge({profiles:r.profiles||{},free:r.free},S);
+    if(!S.cur){const n=Object.keys(S.profiles);if(n.length===1)S.cur=n[0]}
+    try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+    if(!r||JSON.stringify(r.profiles)!==JSON.stringify(S.profiles))push();else syncState='ok';
+    renderSync();
+    if(!L)render();
+    if($('#dlg').classList.contains('on')){if(S.cur)$('#dlg').classList.remove('on');else openWho()}
+  }catch(e){syncState='err';renderSync()}
+}
+const CLOUD=col=>`<svg viewBox="0 0 24 24"><path d="M7 19h10.5a4.2 4.2 0 0 0 .7-8.3A6.2 6.2 0 0 0 6.3 9.1 5 5 0 0 0 7 19z" fill="${col}"/>${col==='#2bb35e'?'<path d="M9 13.5l2 2 4-4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>':''}</svg>`;
+function renderSync(){
+  const ch=$('#cs'),ac=$('#acct');if(!ch||!ac)return;
+  const has=!!window.SYNC;
+  ch.innerHTML=CLOUD(!uid?'var(--soft)':syncState==='err'?'#e5383b':'#2bb35e')+(uid?'':'<span class="cst">Sincronizar</span>');
+  ch.title=!has?'Sincronización no configurada':!uid?'Entrá con Google para sincronizar':syncState==='err'?'Error al sincronizar':'Progreso sincronizado';
+  ac.innerHTML=!has?'<p class="sync">La sincronización entre dispositivos todavía no está configurada.</p>'
+    :uid?`<p class="sync">Sincronizando con ${esc(user.email||user.displayName||'tu cuenta')}</p><button class="btn ghost" type="button" id="logout">Cerrar sesión</button>`
+    :'<button class="btn" type="button" id="login">Entrar con Google</button><p class="sync">Así tu progreso queda en tu cuenta y lo ves en la compu y en el celular.</p>';
+  $('#sync').textContent=uid?(syncState==='err'?'No se pudo sincronizar; queda guardado en este dispositivo':'Progreso guardado en tu cuenta'):'Progreso guardado en este dispositivo';
+}
+async function login(){
+  if(!window.SYNC){$('#sync').textContent='La sincronización todavía no está configurada.';return}
+  try{await window.SYNC.login()}catch(e){$('#sync').textContent='No se pudo iniciar sesión ('+(e&&e.code||'error')+').'}
+}
+addEventListener('sync-ready',renderSync);
+addEventListener('sync-user',e=>{user=e.detail;uid=user?user.uid:null;if(!uid)syncState='off';renderSync();if(uid)pull()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pull()});
+document.addEventListener('click',e=>{
+  if(e.target.closest('#login')||e.target.closest('#plog')){login();return}
+  if(e.target.closest('#logout')){window.SYNC&&window.SYNC.logout();return}
+  if(e.target.closest('#cs')){if(uid)$('#acct').scrollIntoView({behavior:'smooth',block:'center'});else login()}
+});
+function connect(){renderSync()}
+let tts=null,dict=null,smp=null;
+function caps(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
+  let rec=null;const h={p(){},f(){},s(){}};
+  dict={
+    onPartial(fn){h.p=fn},onFinal(fn){h.f=fn},onState(fn){h.s=fn},
+    start(){return new Promise((res,rej)=>{try{
+      rec=new SR();rec.lang='en-GB';rec.interimResults=true;rec.continuous=true;
+      rec.onresult=e=>{let inter='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)h.f({text:r[0].transcript.trim()});else inter+=r[0].transcript}h.p({text:inter})};
+      rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')rej({code:'not_granted'})};
+      rec.onend=()=>h.s({state:'idle',reason:'stopped'});
+      rec.start();h.s({state:'listening'});res();
+    }catch(e){rej(e)}})},
+    stop(){try{rec&&rec.stop()}catch(e){}return Promise.resolve()}
+  };
+  dict.onPartial(({text})=>{const e=$('#live');if(e)e.textContent=text});
+  dict.onFinal(({text})=>{const t=$('#sptext');if(t){t.value=(t.value?t.value.trim()+' ':'')+text;t.dispatchEvent(new Event('input'))}const e=$('#live');if(e)e.textContent=''});
+  dict.onState(({state})=>{const b=$('#mic');if(b)b.querySelector('span').textContent=state==='listening'?'Detener':'Grabar mi respuesta'});
+}
+function webSpeak(text,slow){
+  if(!('speechSynthesis' in window))return false;
+  const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=slow?.7:.95;
+  const vs=speechSynthesis.getVoices();const v=vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;
+  speechSynthesis.cancel();speechSynthesis.speak(u);return true;
+}
+function speak(text,slow){
+  if(tts){tts.speak(text,{language:'en',rate:slow?.75:1}).catch(e=>{if(!/stop|replac|interrupt|busy/i.test(String(e&&e.code)))webSpeak(text,slow)});return}
+  if(!webSpeak(text,slow)){const n=$('#trans');if(n)n.hidden=false}
+}
+
+/* ======================= SONIDOS ======================= */
+let ac=null;
+function actx(){if(S.mute)return null;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}catch(e){return null}}
+function tone(f,t,d,type='triangle',g=.16){
+  const a=actx();if(!a)return;
+  const o=a.createOscillator(),v=a.createGain(),s=a.currentTime+t;
+  o.type=type;o.frequency.setValueAtTime(f,s);
+  v.gain.setValueAtTime(0,s);v.gain.linearRampToValueAtTime(g,s+.015);v.gain.exponentialRampToValueAtTime(.0008,s+d);
+  o.connect(v);v.connect(a.destination);o.start(s);o.stop(s+d+.05);
+}
+const SND={
+  ok(){tone(659,0,.13);tone(988,.1,.28)},
+  bad(){tone(233,0,.2,'sawtooth',.06);tone(175,.13,.3,'sawtooth',.06)},
+  tap(){tone(520,0,.06,'sine',.08)},
+  star(i,t){tone([784,988,1319][i],t,.3,'triangle',.2);tone([1568,1976,2637][i],t,.18,'sine',.05)},
+  fan(tier){
+    if(tier===1){tone(523,0,.18);tone(784,.14,.4)}
+    else if(tier===2){[523,659,784].forEach((f,i)=>tone(f,i*.11,.22));tone(1047,.34,.6);tone(784,.34,.6,'sine',.06)}
+    else{[523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.08,.2,'square',.05));[1047,1319,1568].forEach(f=>tone(f,.45,1.3,'triangle',.11));[2093,2637,3136,2637,3136].forEach((f,i)=>tone(f,.7+i*.1,.18,'sine',.05))}
+  }
+};
+
+/* ======================= CONFETI ======================= */
+const fx=$('#fx');let parts=[],raf=0;
+const FXC=['#ffc31f','#e5383b','#1f5ad8','#0e9aa7','#f08a24','#8c4fd6','#2bb35e'];
+function burst(n,x,y,spread,up){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,sp=spread*(.35+Math.random());parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-up,r:Math.random()*6.3,vr:(Math.random()-.5)*.35,w:7+Math.random()*6,h:9+Math.random()*8,c:FXC[i%FXC.length],life:0,max:110+Math.random()*70})}}
+function confetti(kind){
+  if(reduce())return;
+  const d=devicePixelRatio||1;fx.width=innerWidth*d;fx.height=innerHeight*d;
+  const W=innerWidth,H=innerHeight;
+  if(kind===1)burst(30,W/2,H*.3,5,3);
+  if(kind===2){burst(120,W/2,H*.3,10,6);setTimeout(()=>burst(60,W/2,H*.3,8,5),550)}
+  if(kind===3){
+    burst(130,W/2,H*.3,12,7);
+    for(let i=0;i<200;i++)parts.push({x:Math.random()*W,y:-20-Math.random()*H,vx:(Math.random()-.5)*2,vy:1.5+Math.random()*2.5,r:Math.random()*6,vr:(Math.random()-.5)*.25,w:7+Math.random()*6,h:9+Math.random()*10,c:FXC[i%FXC.length],life:0,max:420});
+    setTimeout(()=>{burst(80,W*.15,H*.5,10,8);burst(80,W*.85,H*.5,10,8)},650);
+    setTimeout(()=>burst(100,W/2,H*.3,12,7),1300);
+  }
+  if(!raf)raf=requestAnimationFrame(step);
+}
+function step(){
+  const g=fx.getContext('2d'),d=devicePixelRatio||1;g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,innerWidth,innerHeight);
+  parts=parts.filter(p=>p.life<p.max&&p.y<innerHeight+40);
+  for(const p of parts){p.life++;p.vy=Math.min(p.vy+.16,5.5);p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+    g.save();g.translate(p.x,p.y);g.rotate(p.r);g.globalAlpha=Math.min(1,(p.max-p.life)/25);g.fillStyle=p.c;
+    g.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.max(.15,Math.abs(Math.cos(p.life*.12+p.r))));g.restore()}
+  raf=parts.length?requestAnimationFrame(step):0;
+}
+
+/* ======================= PANTALLA PRINCIPAL ======================= */
+function streak(p){
+  let n=0;const d=new Date();
+  if(!p.days[today()])d.setDate(d.getDate()-1);
+  while(p.days[dkey(d)]){n++;d.setDate(d.getDate()-1)}
+  return n;
+}
+const isDone=(u,l)=>!!(prof()&&prof().done[u+'-'+l]);
+const unitDone=u=>U[u].L.every((_,l)=>isDone(u,l));
+function unlocked(u,l){
+  if(S.free)return true;
+  if(l>0)return isDone(u,l-1);
+  if(u===0)return !!(prof()&&(prof().diag||isDone(0,0)));
+  return unitDone(u-1);
+}
+function iconFor(un,l){if(!un.letters&&l===3)return 'head';return {G:'star',V:'cards',R:'book',L:'head',W:'pen',S:'mic'}[(un.letters||LETTERS)[l]]}
+function render(){
+  const p=prof();
+  $('#brand').innerHTML=mascot('happy')+'<b>Camino al B1</b>';
+  $('#who').textContent=S.cur?S.cur.trim()[0].toUpperCase():'?';
+  $('#free').checked=!!S.free;$('#snd').checked=!S.mute;
+  const now=new Date();now.setHours(0,0,0,0);
+  const days=Math.max(0,Math.round((EXAM-now)/864e5));
+  const st=p?streak(p):0,xp=p?p.xp:0,td=p?(p.days[today()]||0):0;
+  $('#cst').innerHTML=IC.flame+st;$('#cxp').innerHTML=IC.gem+xp;
+  $('#days').textContent=days;
+  $('#goal').innerHTML=mascot(td>=2?'cheer':'idle')+`<div style="flex:1"><p style="margin:0 0 8px;color:var(--strong)">${td>=2?'¡Meta cumplida! Sumá más si querés.':'Completá 2 lecciones hoy'}</p><div class="pb"><i style="width:${Math.min(100,td*50)}%"></i></div><p>${Math.min(td,2)} de 2 lecciones${td>2?` · ${td} en total hoy`:''}</p></div>`;
+  const mon=new Date(now);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
+  $('#week').innerHTML=['L','M','X','J','V','S','D'].map((n,i)=>{const d=new Date(mon);d.setDate(d.getDate()+i);const on=p&&p.days[dkey(d)],t=dkey(d)===today();return `<div class="${on?'on':''} ${t?'td':''}">${n}<span>${on?IC.flameW:''}</span></div>`}).join('');
+  const offs=[0,-62,-92,-62,0,62];
+  let curFound=false;
+  const dg=p&&p.diag;
+  const lc=$('#lvlc');lc.hidden=!dg;
+  if(dg)lc.innerHTML=`<h3>Tu nivel</h3><div class="goalrow"><div class="lvbig">${esc(dg.lv)}</div><div><p style="margin:0;color:var(--strong)">${esc(LV[dg.lv][0])}</p><p>Recomendado: ${esc(LV[dg.lv][1])}</p></div></div><button class="btn ghost" type="button" data-diag="1" style="width:100%;margin-top:10px">Repetir diagnóstico</button>`;
+  const dcur=!!(p&&!dg);if(dcur)curFound=true;
+  const diagSec=`<section class="unit" id="diagnostico"><div class="uh gold" style="--c:#ffc31f;--s:#e0a400"><div><small>Primera clase</small><h2>Diagnóstico de nivel</h2>
+    <p>${dg?`Tu resultado: ${esc(dg.lv)} (${esc(LV[dg.lv][0])}). Repetilo a mitad de enero para ver cuánto avanzaste.`:'26 preguntas, unos 10 minutos. Te dice si estás en A1, A2, B1 o B2 y cuánto te conviene estudiar por día.'}</p></div></div>
+    <div class="path"><button class="node" type="button" data-diag="1" style="--c:#ffc31f;--s:#e0a400" aria-label="Diagnóstico de nivel">
+      ${dcur?'<span class="bub">Empezar</span><svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="var(--lock)" stroke-width="8"/></svg>':''}
+      <span class="c">${dg?IC.check:IC.gauge}</span>${dg?`<span class="lvtag">${esc(dg.lv)}</span>`:''}<span class="lbl l">Diagnóstico</span></button></div></section>`;
+  $('#units').innerHTML=diagSec+U.map((un,u)=>{
+    const [c,s]=COL[u%COL.length],flip=u%2?-1:1,ws=weekStart(u),we=new Date(ws);we.setDate(we.getDate()+6);
+    const wk=now>=ws&&now<=we?'Esta semana':(u===10?'Semana final · ':'Semana del ')+fmt(ws);
+    const names=un.names||NAMES;
+    const nodes=un.L.map((_,l)=>{
+      const done=p&&p.done[u+'-'+l],open=unlocked(u,l),cur=!!(open&&!done&&!curFound&&p);
+      if(cur)curFound=true;
+      const x=offs[l]*flip,side=x<0?'r':'l';
+      return `<button class="node${open?'':' lock'}" type="button" data-u="${u}" data-l="${l}" style="--c:${c};--s:${s};transform:translateX(${x}px)" aria-label="${esc(names[l])}${done?' (completada)':open?'':' (bloqueada)'}">
+        ${cur?`<span class="bub">Empezar</span><svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="var(--lock)" stroke-width="8"/></svg>`:''}
+        <span class="c">${done?IC.check:open?IC[iconFor(un,l)]:IC.lock}</span>
+        ${done?`<span class="st">${[1,2,3].map(i=>STAR(i<=done)).join('')}</span>`:''}
+        <span class="lbl ${side}">${esc(names[l])}</span></button>`}).join('');
+    const poses=['idle','happy','cheer'];
+    return `<section class="unit" id="unidad-${u+1}"><div class="uh" style="--c:${c};--s:${s}"><div><small>Unidad ${u+1}</small><h2>${esc(un.n)}</h2><p>${esc(un.g)}</p><span class="wk">${wk}</span></div>
+      <div class="acts"><button class="gb" type="button" data-guide="${u}">${IC.guide}Guía</button><button class="gb" type="button" data-more="${u}">${IC.spark}Más práctica</button></div></div>
+      <div class="path"><div class="pm ${flip>0?'r':'l'}">${mascot(poses[u%3])}</div>${nodes}<div class="troph${unitDone(u)?' won':''}" title="Unidad completa">${IC.trophy}</div></div></section>`;
+  }).join('');
+}
+document.addEventListener('click',e=>{
+  const dgb=e.target.closest('[data-diag]');
+  if(dgb){if(!prof()){openWho();return}SND.tap();startLesson(-1,-1,DIAG.map(s=>{const i=s.indexOf('~');return Object.assign(P(s.slice(i+1)),{band:s.slice(0,i)})}),null,true);return}
+  const n=e.target.closest('.node');
+  if(n){if(!prof()){openWho();return}
+    const u=+n.dataset.u,l=+n.dataset.l;
+    if(!unlocked(u,l)){shake(n);SND.bad();return}
+    SND.tap();startLesson(u,l);return}
+  const g=e.target.closest('[data-guide]');
+  if(g){const u=+g.dataset.guide;$('#gm').innerHTML=mascot('happy');$('#gt').textContent='Unidad '+(u+1)+' · '+U[u].n;$('#gl').innerHTML=GUIDE[u].map(x=>`<li>${esc(x)}</li>`).join('');$('#guide').classList.add('on');return}
+  const m=e.target.closest('[data-more]');
+  if(m){if(!prof()){openWho();return}morePractice(+m.dataset.more,m)}
+});
+function shake(n){if(reduce())return;const t=n.style.transform;n.animate?.([{transform:t+' translateX(-7px)'},{transform:t+' translateX(7px)'},{transform:t}],{duration:260})}
+$('#gclose').addEventListener('click',()=>$('#guide').classList.remove('on'));
+$('#free').addEventListener('change',e=>{S.free=e.target.checked;save();render()});
+$('#snd').addEventListener('change',e=>{S.mute=!e.target.checked;save();if(!S.mute)SND.ok()});
+$('#cst').addEventListener('click',()=>$('#week').scrollIntoView({behavior:'smooth',block:'center'}));
+$('#cxp').addEventListener('click',()=>$('#goal').scrollIntoView({behavior:'smooth',block:'center'}));
+
+/* perfiles */
+function openWho(){
+  $('#dm').innerHTML=mascot('cheer');
+  $('#plist').innerHTML=Object.keys(S.profiles).map(n=>`<button type="button" data-p="${esc(n)}"><i>${esc(n.trim()[0].toUpperCase())}</i>${esc(n)}<small>${S.profiles[n].xp} XP</small></button>`).join('')||'<p class="note">Todavía no hay perfiles. Escribí tu nombre para empezar.</p>';
+  if(window.SYNC&&!uid)$('#plist').insertAdjacentHTML('beforeend','<button type="button" id="plog"><i>G</i>¿Ya empezaste en otro dispositivo? Entrá con Google</button>');
+  $('#dlg').classList.add('on');setTimeout(()=>$('#pname').focus(),50);
+}
+$('#who').addEventListener('click',openWho);
+$('#plist').addEventListener('click',e=>{if(e.target.closest('#plog'))return;const b=e.target.closest('[data-p]');if(!b)return;S.cur=b.dataset.p;save();$('#dlg').classList.remove('on');render()});
+function addProfile(){const n=$('#pname').value.trim().slice(0,24);if(!n)return;if(!S.profiles[n])S.profiles[n]=blank();S.cur=n;$('#pname').value='';save();$('#dlg').classList.remove('on');render()}
+$('#padd').addEventListener('click',addProfile);
+$('#pname').addEventListener('keydown',e=>{if(e.key==='Enter')addProfile()});
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg'&&S.cur)$('#dlg').classList.remove('on')});
+$('#guide').addEventListener('click',e=>{if(e.target.id==='guide')$('#guide').classList.remove('on')});
+
+/* ======================= LECCIÓN ======================= */
+let L=null;
+function startLesson(u,l,list,restore,diag){
+  const its=list||items(u,l);
+  L={u,l,its,diag:!!diag,queue:its.map((_,i)=>i),i:0,first:{},retried:{},combo:0,best:0,custom:!!list,task:its.some(x=>x.t==='wr'||x.t==='sp'),fa:false,fb:false,startDay:prof().days[today()]||0};
+  if(restore)Object.assign(L,restore);
+  $('#ls').classList.add('on');document.body.style.overflow='hidden';
+  $('#combo').textContent='';
+  show();
+}
+function closeLesson(){$('#ls').classList.remove('on');$('#quit').classList.remove('on');document.body.style.overflow='';L=null;try{speechSynthesis.cancel()}catch(e){}tts?.stop?.();render()}
+$('#close').addEventListener('click',()=>{if(L&&L.i>0&&!L.done){$('#qm').innerHTML=mascot('sad');$('#quit').classList.add('on')}else closeLesson()});
+$('#qstay').addEventListener('click',()=>$('#quit').classList.remove('on'));
+$('#qgo').addEventListener('click',closeLesson);
+let answer=null,checked=false;
+function setGo(txt,enabled,cls){const g=$('#go');g.textContent=txt;g.disabled=!enabled;g.className='btn go'+(cls?' '+cls:'')}
+function foot(state,title,body){
+  const f=$('#lf');f.className='lf'+(state?' '+state:'');
+  $('#fi').innerHTML=state?`<span>${state==='good'?IC.ok:IC.no}</span>`:'';
+  $('#lmsg').innerHTML=title?`<h3>${title}</h3>${body?`<p>${body}</p>`:''}`:'';
+}
+const gap=q=>esc(q).replace('___','<u>&nbsp;</u>');
+function show(){
+  const it=L.its[L.queue[L.i]];
+  $('#lprog').style.width=Math.max(3,L.i/L.queue.length*100)+'%';
+  answer=null;checked=false;foot('','','');setGo('Comprobar',false);
+  const c=$('#lc');$('#lb').scrollTop=0;
+  if(it.t==='mc'||it.t==='li'){
+    const order=shuf(it.o.map((_,i)=>i));
+    c.innerHTML=`<p class="kind">${it.text?'Leé el texto y respondé':it.t==='li'?'Escuchá y respondé':'Elegí la opción correcta'}</p>
+      ${it.text?`<div class="text">${esc(it.text)}</div>`:''}${it.t==='li'?playBtns(it.say):''}
+      <p class="q">${gap(it.q)}</p>
+      <div class="opts">${order.map((i,k)=>`<button class="opt" type="button" data-i="${i}"><span class="k">${k+1}</span><span>${esc(it.o[i])}</span></button>`).join('')}</div>`;
+    c.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>selOpt(b)));
+  }else if(it.t==='ty'||it.t==='di'){
+    c.innerHTML=it.t==='di'
+      ?`<p class="kind">Escribí lo que escuchás</p>${playBtns(it.say)}`
+      :`<p class="kind">Completá la oración</p><div class="say">${mascot('idle')}<div class="sb">${gap(it.q)}</div></div>`;
+    c.insertAdjacentHTML('beforeend',`<input class="inp" id="tyin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${it.t==='di'?'Escribí en inglés':'Escribí la palabra que falta'}">`);
+    const inp=$('#tyin');setTimeout(()=>inp.focus(),30);
+    inp.addEventListener('input',()=>{answer=inp.value;setGo('Comprobar',!!inp.value.trim())});
+  }else if(it.t==='or'){
+    const words=it.a[0].split(' ');const bank=shuf(words.map((w,i)=>({w,i})));
+    c.innerHTML=`<p class="kind">Traducí esta oración</p><div class="say">${mascot('happy')}<div class="sb">${esc(it.es)}</div></div><div class="ans" id="ans"></div>
+      <div class="bank">${bank.map(b=>`<button class="w" type="button" data-i="${b.i}">${esc(b.w)}</button>`).join('')}</div>`;
+    const sel=[];
+    const upd=()=>{$('#ans').innerHTML=sel.map((i,k)=>`<button class="w" type="button" data-k="${k}">${esc(words[i])}</button>`).join('');answer=sel.map(i=>words[i]).join(' ');setGo('Comprobar',sel.length>0)};
+    c.querySelector('.bank').addEventListener('click',e=>{const b=e.target.closest('.w');if(!b||checked||b.classList.contains('used'))return;SND.tap();b.classList.add('used');sel.push(+b.dataset.i);upd()});
+    $('#ans').addEventListener('click',e=>{const b=e.target.closest('.w');if(!b||checked)return;SND.tap();const i=sel.splice(+b.dataset.k,1)[0];c.querySelector(`.bank .w[data-i="${i}"]`).classList.remove('used');upd()});
+  }else if(it.t==='ma'){
+    const left=shuf(it.pairs.map((p,i)=>i)),right=shuf(it.pairs.map((p,i)=>i));
+    c.innerHTML=`<p class="kind">Uní las parejas</p>
+      <div class="mgrid"><div class="opts">${left.map(i=>`<button class="opt" type="button" data-s="l" data-i="${i}">${esc(it.pairs[i][0])}</button>`).join('')}</div>
+      <div class="opts">${right.map(i=>`<button class="opt" type="button" data-s="r" data-i="${i}">${esc(it.pairs[i][1])}</button>`).join('')}</div></div>`;
+    let pl=null,pr=null,miss=0,got=0;
+    c.querySelector('.mgrid').addEventListener('click',e=>{
+      const b=e.target.closest('.opt');if(!b||b.disabled)return;
+      if(b.dataset.s==='l'){c.querySelectorAll('[data-s=l]').forEach(x=>x.classList.remove('sel'));pl=b}else{c.querySelectorAll('[data-s=r]').forEach(x=>x.classList.remove('sel'));pr=b}
+      b.classList.add('sel');SND.tap();
+      if(pl&&pr){
+        if(pl.dataset.i===pr.dataset.i){[pl,pr].forEach(x=>{x.classList.remove('sel');x.classList.add('good');x.disabled=true});got++;tone(660+got*90,0,.12,'triangle',.12)}
+        else{miss++;const a=pl,r=pr;[a,r].forEach(x=>{x.classList.remove('sel');x.classList.add('bad')});SND.bad();setTimeout(()=>[a,r].forEach(x=>x.classList.remove('bad')),500)}
+        pl=pr=null;
+        if(got===it.pairs.length)grade(miss<=1,miss?`Tuviste ${miss} error${miss>1?'es':''} al unir.`:'Todas las parejas bien.');
+      }
+    });
+  }else if(it.t==='wr')writeTask(it,c);
+  else if(it.t==='sp')speakTask(it,c);
+}
+function selOpt(b){if(checked)return;$('#lc').querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');answer=+b.dataset.i;SND.tap();setGo('Comprobar',true)}
+function playBtns(say){
+  return `<div class="play"><button class="spk" type="button" data-say="${esc(say)}" aria-label="Escuchar">${IC.spk}</button>
+    <button class="spk sm" type="button" data-say="${esc(say)}" data-slow="1" aria-label="Escuchar más lento" style="--c:#8fb2ff;--s:#5f86d6">${IC.slow}</button></div>
+    <p class="note" id="trans" hidden>Tu navegador no puede reproducir audio. Texto: “${esc(say)}”</p>
+    <p class="note">Tocá el parlante (o el caracol para más lento). En el examen cada audio se escucha dos veces.</p>`;
+}
+$('#lc').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say,!!b.dataset.slow)});
+document.addEventListener('keydown',e=>{
+  if(!L||!$('#ls').classList.contains('on')||$('#quit').classList.contains('on'))return;
+  const tag=(e.target.tagName||'').toLowerCase();
+  if(e.key==='Enter'&&tag!=='textarea'){const g=$('#go');if(!g.disabled){e.preventDefault();g.click()}return}
+  if(tag==='input'||tag==='textarea')return;
+  if(/^[1-4]$/.test(e.key)){const o=$('#lc').querySelectorAll('.opts .opt')[+e.key-1];if(o&&!o.closest('.mgrid'))selOpt(o)}
+});
+$('#go').addEventListener('click',()=>{
+  if(!L)return;
+  if(L.done){closeLesson();return}
+  const it=L.its[L.queue[L.i]];
+  if(checked||it.t==='wr'||it.t==='sp'){next();return}
+  if(it.t==='mc'||it.t==='li'){
+    const ok=answer===it.a;
+    $('#lc').querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.i===it.a)b.classList.add('good');else if(+b.dataset.i===answer)b.classList.add('bad')});
+    grade(ok,(ok?'':'Respuesta correcta: <b>'+esc(it.o[it.a])+'</b>. ')+(it.ex?esc(it.ex):'')+(it.t==='li'?`<br><i>Audio: “${esc(it.say)}”</i>`:''));
+  }else if(it.t==='ty'){
+    const ok=it.a.some(a=>norm(a)===norm(answer));$('#tyin').disabled=true;
+    grade(ok,(ok?'':'Respuesta correcta: <b>'+esc(it.a[0])+'</b>. ')+esc(it.ex||''));
+  }else if(it.t==='di'){
+    const a=norm(it.say),b=norm(answer),d=lev(a,b),ok=d<=Math.floor(a.length/25);$('#tyin').disabled=true;
+    grade(ok,d===0?'Perfecto, palabra por palabra.':`Era: <b>${esc(it.say)}</b>`);
+  }else if(it.t==='or'){
+    const ok=it.a.some(a=>norm(a)===norm(answer));
+    grade(ok,(ok?'':'Respuesta correcta: <b>'+esc(it.a[0])+'</b>. ')+esc(it.ex||''));
+  }
+});
+const PRAISE=['¡Excelente!','¡Muy bien!','¡Genial!','¡Correcto!','¡Bien ahí!','¡Impresionante!'];
+function grade(ok,body){
+  checked=true;
+  const k=L.queue[L.i];
+  if(!(k in L.first))L.first[k]=ok;
+  if(ok){L.combo++;L.best=Math.max(L.best,L.combo)}else L.combo=0;
+  const cb=$('#combo');
+  if(L.combo>=2){cb.innerHTML=IC.flame+L.combo+' seguidas';cb.classList.remove('pop');void cb.offsetWidth;cb.classList.add('pop')}else cb.textContent='';
+  if(!ok&&!L.retried[k]&&!L.diag){L.retried[k]=1;L.queue.push(k)}
+  ok?SND.ok():SND.bad();
+  if(ok&&L.combo>0&&L.combo%5===0){confetti(1)}
+  const title=ok?(L.combo>=5&&L.combo%5===0?`¡${L.combo} seguidas! ¡Imparable!`:PRAISE[Math.floor(Math.random()*PRAISE.length)]):'Ups, no es así';
+  foot(ok?'good':'bad',title,body+(!ok&&L.queue.lastIndexOf(k)>L.i?'<br>Te la vuelvo a preguntar al final.':''));
+  setGo('Continuar',true,ok?'ok':'bad');$('#go').focus();
+}
+function next(){L.i++;if(L.i>=L.queue.length)finish();else show()}
+function finishDiag(){
+  const p=prof(),acc={},cnt={};
+  L.its.forEach((it,i)=>{cnt[it.band]=(cnt[it.band]||0)+1;acc[it.band]=(acc[it.band]||0)+(L.first[i]?1:0)});
+  const pc=b=>cnt[b]?acc[b]/cnt[b]:0;
+  const lv=pc('A1')<.5||pc('A2')<.5?'A1':pc('B1')<.4?'A2':pc('B1')<.6?'A2+':pc('B2')<.5?'B1':'B2';
+  const firstToday=!(p.days[today()]>0);
+  p.xp+=15;p.days[today()]=(p.days[today()]||0)+1;
+  p.diag={lv,d:today(),pc:Object.fromEntries(['A1','A2','B1','B2'].map(b=>[b,Math.round(pc(b)*100)]))};
+  save();L.done=true;
+  const tier=lv==='B1'||lv==='B2'?3:2;
+  $('#lprog').style.width='100%';$('#combo').textContent='';
+  $('#lc').innerHTML=`<div class="end t${tier}"><div class="hero"><div class="rays"></div><div class="glow"></div>${mascot('cheer')}</div>
+    <p class="msg" style="margin-top:6px">Tu nivel estimado es</p><div class="lvl">${esc(lv)}</div><h2>${esc(LV[lv][0])}</h2>
+    <div class="bands">${['A1','A2','B1','B2'].map(b=>`<div><span>${b}</span><span class="pb"><i style="width:${p.diag.pc[b]}%"></i></span><span>${p.diag.pc[b]}%</span></div>`).join('')}</div>
+    <div class="rec"><span class="hrs">${IC.flame}${esc(LV[lv][1])}</span><p>${esc(LV[lv][2])}</p><p class="note">Es una estimación con 26 preguntas de gramática y listening, no un resultado oficial.</p></div>
+    <div class="stats"><div class="sc" style="--c:#ffc31f;animation-delay:1.2s"><small>XP ganada</small><div>${IC.bolt}+15</div></div><div class="sc" style="--c:#ff9600;animation-delay:1.35s"><small>Racha</small><div>${IC.flame}${streak(p)}${firstToday?' ¡+1!':''}</div></div></div></div>`;
+  foot('','','');setGo('Empezar el camino',true,'ok');
+  SND.fan(tier);
+  if(tier===3&&!reduce()){const f=document.createElement('div');f.className='flash';document.body.appendChild(f);setTimeout(()=>f.remove(),1300)}
+  setTimeout(()=>confetti(tier),350);
+}
+function finish(){
+  if(L.diag){finishDiag();return}
+  const p=prof();
+  const graded=Object.keys(L.first).length;
+  const right=Object.values(L.first).filter(Boolean).length;
+  const pct=graded?right/graded:1;
+  const stars=L.task?1+(L.fa?1:0)+(L.fb?1:0):pct>=.9?3:pct>=.7?2:1;
+  const xp=L.task?10+stars*5:right*2+5+(stars===3?5:0);
+  const firstToday=!(p.days[today()]>0);
+  p.xp+=xp;p.days[today()]=(p.days[today()]||0)+1;
+  if(!L.custom){const k=L.u+'-'+L.l;p.done[k]=Math.max(p.done[k]||0,stars)}
+  save();
+  L.done=true;
+  $('#lprog').style.width='100%';$('#combo').textContent='';
+  const T={1:['¡Lección completa!',L.task?'Bien hecho. Para más estrellas: escribí entre 80 y 140 palabras (o usá el cronómetro) y pedí la devolución o mirá el modelo.':'Bien por terminarla. Repetila en unos días para sacar más estrellas.','happy'],
+           2:['¡Muy bien!',L.task?'¡Gran trabajo! Te falta un paso para las 3 estrellas.':'¡Casi perfecto! Con un poquito más llegás a las 3 estrellas.','cheer'],
+           3:['¡Perfecto!',L.task?'¡Tarea completa de punta a punta! Así se prepara un examen.':'¡Sin errores, o casi! Estás lista/o para lo que viene.','cheer']}[stars];
+  const starHtml=[0,1,2].map(i=>`<span class="${i<stars?'on':'off'}${i===1?' mid':''}" style="animation-delay:${.35+i*.45}s">${STAR(i<stars)}</span>`).join('');
+  const cards=[
+    ['XP ganada','#ffc31f',IC.bolt,'+'+xp],
+    L.task?['Estrellas','#1f5ad8',STAR(true),stars+' / 3']:['Precisión','#2bb35e',IC.target,Math.round(pct*100)+'%'],
+    ['Racha','#ff9600',IC.flame,streak(p)+(firstToday?' ¡+1!':'')]
+  ];
+  $('#lc').innerHTML=`<div class="end t${stars}"><div class="hero"><div class="rays"></div><div class="glow"></div>${mascot(T[2])}</div>
+    <div class="stars3">${starHtml}</div><h2>${T[0]}</h2><p class="msg">${T[1]}</p>
+    <div class="stats">${cards.map((c,i)=>`<div class="sc" style="--c:${c[1]};animation-delay:${1.2+i*.15}s"><small>${c[0]}</small><div>${c[2]}<span data-n="${esc(c[3])}">${esc(c[3])}</span></div></div>`).join('')}</div>
+    ${!L.task&&L.best>=3?`<p class="note">Mejor racha de respuestas: ${L.best} seguidas</p>`:''}</div>`;
+  foot('','','');setGo('Continuar',true,'ok');
+  /* festejo escalonado */
+  SND.fan(stars);
+  for(let i=0;i<stars;i++)SND.star([0,1,2][i],.35+i*.45);
+  if(stars===3&&!reduce()){const f=document.createElement('div');f.className='flash';document.body.appendChild(f);setTimeout(()=>f.remove(),1300)}
+  setTimeout(()=>confetti(stars),stars===1?500:350);
+}
+
+/* writing */
+const wcount=s=>s.trim().split(/\s+/).filter(Boolean).length;
+function writeTask(it,c){
+  const dk='draft-'+S.cur+'-'+L.u+'-'+L.l;let draft='';try{draft=localStorage.getItem(dk)||''}catch(e){}
+  c.innerHTML=`<p class="kind">Writing · ${esc(it.kind)}</p><div class="task">${esc(it.task)}</div>
+    <p class="note">Escribí unas 100 palabras. En el examen tenés 45 minutos para las dos partes del Writing.</p>
+    <textarea class="inp" id="wrtext" placeholder="Escribí acá…">${esc(draft)}</textarea>
+    <div class="row"><span class="note" id="wc">0 palabras</span></div>
+    <div class="row"><button class="btn" type="button" id="wrfb">Corregir con Claude</button><button class="btn ghost" type="button" id="wrmodel">Ver texto modelo</button></div>
+    <div id="wrout"></div>`;
+  const ta=$('#wrtext');
+  const upd=()=>{const n=wcount(ta.value);L.fa=n>=80&&n<=140;$('#wc').textContent=n+' palabras'+(n>0&&n<80?' · te faltan algunas':n>140?' · te estás pasando':n?' · ¡bien de largo!':'');try{localStorage.setItem(dk,ta.value)}catch(e){}setGo('Terminar',n>=40,'ok')};
+  ta.addEventListener('input',upd);upd();
+  foot('','Cuando termines','Pedí la corrección o compará con el modelo, y tocá Terminar.');
+  $('#wrmodel').addEventListener('click',()=>{L.fb=true;$('#wrout').innerHTML=`<div class="fb"><h3>Texto modelo</h3><div class="text">${esc(it.model)}</div><p class="note">Fijate cómo responde todas las preguntas, usa saludo y despedida y conecta las ideas.</p></div>`});
+  $('#wrfb').addEventListener('click',()=>{if(wcount(ta.value)>=15)L.fb=true;feedback('w',it,ta.value,$('#wrout'),$('#wrfb'))});
+}
+/* speaking */
+function speakTask(it,c){
+  c.innerHTML=`<p class="kind">Speaking · ${esc(it.part)}</p><p class="note">${esc(it.intro)}</p>
+    ${it.scene?`<div class="say">${mascot('idle')}<div class="sb">${esc(it.scene)}</div></div>`:''}
+    <div class="task"><ol>${it.qs.map(q=>`<li>${esc(q)}<button class="spk" type="button" data-say="${esc(q)}" aria-label="Escuchar la pregunta">${IC.spk}</button></li>`).join('')}</ol></div>
+    <p class="note">${esc(it.tips)}</p>
+    <div class="row"><button class="btn" type="button" id="tmr" style="--c:#f08a24;--s:#c66c12">Cronómetro 1:00</button>
+    ${dict?`<button class="btn" type="button" id="mic" style="--c:#e5383b;--s:#b52428;display:flex;gap:8px;align-items:center"><span>Grabar mi respuesta</span></button>`:''}</div>
+    <p class="note" id="live"></p>
+    <textarea class="inp" id="sptext" style="min-height:140px" placeholder="${dict?'Lo que digas aparece acá (también podés escribirlo).':'Decilo en voz alta y después escribí lo que dijiste, para pedir una devolución.'}"></textarea>
+    <div class="row"><button class="btn" type="button" id="spfb">Pedir devolución a Claude</button></div>
+    <div id="spout"></div>`;
+  setGo('Terminar',true,'ok');foot('','Practicalo en voz alta','Mejor si lo hacen de a dos, como en el examen.');
+  let t=null;
+  $('#tmr').addEventListener('click',()=>{
+    const s=$('#tmr');if(t){clearInterval(t);t=null;s.textContent='Cronómetro 1:00';return}
+    L.fa=true;let left=60;s.textContent='0:60 · parar';
+    t=setInterval(()=>{left--;s.textContent=`0:${String(left).padStart(2,'0')} · parar`;if(left<=0){clearInterval(t);t=null;s.textContent='¡Tiempo! Otra vez';tone(880,0,.2);tone(660,.2,.3)}},1000);
+  });
+  $('#sptext').addEventListener('input',e=>{if(wcount(e.target.value)>=30)L.fa=true});
+  const mic=$('#mic');
+  if(mic)mic.addEventListener('click',()=>{
+    if(mic.querySelector('span').textContent==='Detener'){dict.stop().catch(()=>{});return}
+    dict.start().catch(e=>{if(e&&e.code==='not_granted')mic.remove()});
+  });
+  $('#spfb').addEventListener('click',()=>{if(wcount($('#sptext').value)>=15)L.fb=true;feedback('s',it,$('#sptext').value,$('#spout'),$('#spfb'))});
+}
+let copyCb=null;
+function copyDialog(title,note,text,cb){
+  $('#clm').innerHTML=mascot('happy');$('#clt').textContent=title;$('#cln').textContent=note;$('#clp').value=text;copyCb=cb;
+  $('#clc').textContent='Copiar';$('#cl').classList.add('on');
+}
+$('#clc').addEventListener('click',async()=>{
+  const t=$('#clp');let ok=false;
+  try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.focus();t.select();try{ok=document.execCommand('copy')}catch(_){}}
+  $('#clc').textContent=ok?'¡Copiado!':'Seleccioná el texto y copialo';if(ok){SND.ok();if(copyCb)copyCb()}
+});
+$('#clx').addEventListener('click',()=>$('#cl').classList.remove('on'));
+$('#cl').addEventListener('click',e=>{if(e.target.id==='cl')$('#cl').classList.remove('on')});
+function feedback(kind,it,text,out){
+  if(wcount(text)<15){out.innerHTML='<p class="note">Escribí (o grabá) un poco más antes de pedir la corrección: al menos 15 palabras.</p>';return}
+  const pr=kind==='w'
+    ?`Sos examinador/a del Cambridge B1 Preliminary. Corregí mi Writing con los criterios oficiales del examen.\n\nTarea: ${it.kind}\nConsigna: ${it.task}\n\nMi texto:\n"""\n${text.trim()}\n"""\n\nRespondé en español:\n1. Puntaje de 0 a 5 en Content, Communicative Achievement, Organisation y Language.\n2. Tres cosas que hice bien.\n3. Tres cosas para mejorar.\n4. Correcciones: frase original → corregida, y por qué.\n5. Una versión mejorada de mi texto, a nivel B1.`
+    :`Sos examinador/a del Cambridge B1 Preliminary Speaking. Esta es la transcripción de lo que dije (puede tener errores de transcripción o de puntuación).\n\nTarea: ${it.part}\n${it.scene?'Escena: '+it.scene+'\n':''}Preguntas: ${it.qs.join(' / ')}\n\nLo que dije:\n"""\n${text.trim()}\n"""\n\nRespondé en español:\n1. Puntaje de 0 a 5 en Grammar and Vocabulary y en Discourse Management (la pronunciación no se puede evaluar por escrito).\n2. Tres cosas que hice bien.\n3. Tres cosas para mejorar.\n4. Correcciones: frase original → corregida, y por qué.\n5. Una respuesta modelo a nivel B1 usando mis ideas.`;
+  copyDialog('Corregir con Claude','Copiá este texto, tocá "Abrir Claude" y pegalo en un chat nuevo. Ahí te devuelve el puntaje y las correcciones.',pr,()=>{if(L)L.fb=true});
+}
+/* práctica extra con Claude */
+function morePractice(u){
+  const un=U[u];
+  copyDialog('Más práctica con Claude','Copiá el pedido y pegalo en un chat con Claude: te arma ejercicios nuevos de esta unidad, con las respuestas al final.',
+    `Haceme 10 ejercicios nuevos de inglés de nivel B1 (Cambridge B1 Preliminary) sobre el tema "${un.n}", practicando: ${un.g}. Mezclá opción múltiple, completar huecos y traducir oraciones del español al inglés. Poné las respuestas con una explicación corta en español al final, separadas, para que no las vea antes de responder.`,null);
+}
+
+/* ======================= ARRANQUE ======================= */
+function snapshot(){return{L:L&&!L.custom&&!L.done?{u:L.u,l:L.l,i:L.i,queue:L.queue,first:L.first,retried:L.retried,combo:L.combo,best:L.best}:null}}
+function start(d){
+  render();
+  if(!S.cur)openWho();
+  if(d&&d.L&&prof()&&U[d.L.u]&&U[d.L.u].L[d.L.l]){const r=d.L;startLesson(r.u,r.l,null,{i:r.i,queue:r.queue,first:r.first||{},retried:r.retried||{},combo:r.combo||0,best:r.best||0})}
+  window.claude?.hot?.snapshot?.(snapshot);
+  caps();connect();
+  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+const H=window.claude?.hot;
+if(H&&H.ready)H.ready(start);else start(H?.data??{});
+}
+</script>
+</body>
+</html>
