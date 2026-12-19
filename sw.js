@@ -1,5 +1,5 @@
 // Guarda la app para que abra rápido y funcione sin conexión. Cambiá la versión al publicar cambios.
-const CACHE = 'camino-b1-v1';
+const CACHE = 'camino-b1-v2';
 const FILES = ['./', './index.html', './firebase.js', './firebase-config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x))))); self.clients.claim(); });
